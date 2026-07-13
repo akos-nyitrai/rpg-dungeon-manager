@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>RPG Dungeon</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="utils.js" defer></script>
+    <script src="characters.js" defer></script>
+    <script src="dungeons.js" defer></script>
+    <script src="quests.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <h1>RPG Dungeon Manager</h1>
+
+    <main>
+      <section>
+        <h2>Characters</h2>
+        <div id="characters" class="characters-container"></div>
+      </section>
+
+      <section>
+        <h2>Dungeons</h2>
+        <div id="dungeons"></div>
+      </section>
+
+      <section>
+        <h2>Quests</h2>
+        <div id="quests"></div>
+      </section>
+
+      <p id="error-message"></p>
+    </main>
+
+    <div id="character-modal" class="modal hidden">
+      <div class="modal-content">
+        <button
+          id="close-character-modal"
+          class="modal-close-button"
+          type="button"
+        >
+          ×
+        </button>
+
+        <div id="character-details"></div>
+      </div>
+    </div>
+  </body>
+</html>

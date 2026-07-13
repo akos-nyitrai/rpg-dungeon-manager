@@ -3,7 +3,7 @@
     {
       "id": 1,
       "name": "Arthas",
-      "class": "Warrior",
+      "class": "Paladin",
       "level": 5,
       "hp": 180,
       "mana": 20,
@@ -36,7 +36,7 @@
     {
       "id": 4,
       "name": "Thorin",
-      "class": "Paladin",
+      "class": "Warrior",
       "level": 6,
       "hp": 210,
       "mana": 80,
@@ -966,50 +966,35 @@
       "id": 1,
       "name": "Silver Blades",
       "leaderCharacterId": 1,
-      "memberCharacterIds": [
-        1,
-        4,
-        5
-      ],
+      "memberCharacterIds": [1, 4, 5],
       "reputation": 320
     },
     {
       "id": 2,
       "name": "Arcane Circle",
       "leaderCharacterId": 2,
-      "memberCharacterIds": [
-        2,
-        7,
-        9
-      ],
+      "memberCharacterIds": [2, 7, 9],
       "reputation": 280
     },
     {
       "id": 3,
       "name": "Shadow Pact",
       "leaderCharacterId": 3,
-      "memberCharacterIds": [
-        3
-      ],
+      "memberCharacterIds": [3],
       "reputation": 190
     },
     {
       "id": 4,
       "name": "Wild Hunt",
       "leaderCharacterId": 6,
-      "memberCharacterIds": [
-        6
-      ],
+      "memberCharacterIds": [6],
       "reputation": 210
     },
     {
       "id": 5,
       "name": "Iron Brotherhood",
       "leaderCharacterId": 8,
-      "memberCharacterIds": [
-        8,
-        10
-      ],
+      "memberCharacterIds": [8, 10],
       "reputation": 250
     }
   ],
