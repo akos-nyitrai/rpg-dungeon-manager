@@ -15,6 +15,7 @@
     <script src="quests.js" defer></script>
     <script src="shop.js" defer></script>
     <script src="buy.js" defer></script>
+    <script src="events.js" defer></script>
     <script src="script.js" defer></script>
   </head>
 
@@ -52,7 +53,17 @@
 
         <div id="items"></div>
       </section>
-
+      <section>
+        <h2>Random Event</h2>
+        <div class="event-controls">
+          <label for="event-character-select">Character:</label>
+          <select id="event-character-select">
+            <option value="">Select a character</option>
+          </select>
+        </div>
+        <button id="generate-event-button" type="button">Generate Event</button>
+        <div id="event-container"></div>
+      </section>
       <p id="error-message"></p>
     </main>
 
