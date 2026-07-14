@@ -1,6 +1,5 @@
 const express = require("express");
 const gameDatabase = require("./data.json");
-//const path = require("path");
 
 const app = express();
 const PORT = 8080;
@@ -8,15 +7,19 @@ const PORT = 8080;
 app.use(express.json());
 app.use(express.static("public"));
 
+// ==========================
+// Characters
+// ==========================
+
 app.get("/api/characters", (req, res) => {
   res.json(gameDatabase.characters);
 });
 
 app.get("/api/characters/:id", (req, res) => {
-  const characterID = Number(req.params.id);
+  const characterId = Number(req.params.id);
 
   const selectedCharacter = gameDatabase.characters.find(
-    (character) => character.id === characterID,
+    (character) => character.id === characterId,
   );
 
   if (!selectedCharacter) {
@@ -24,28 +27,231 @@ app.get("/api/characters/:id", (req, res) => {
       error: "Character not found",
     });
   }
+
   res.json(selectedCharacter);
 });
+
+// ==========================
+// Character inventory
+// ==========================
+
+app.get("/api/characters/:id/inventory", (req, res) => {
+  const characterId = Number(req.params.id);
+
+  const selectedCharacter = gameDatabase.characters.find(
+    (character) => character.id === characterId,
+  );
+
+  if (!selectedCharacter) {
+    return res.status(404).json({
+      error: "Character not found",
+    });
+  }
+
+  const characterInventory = gameDatabase.inventory
+    .filter((inventoryEntry) => inventoryEntry.characterId === characterId)
+    .map((inventoryEntry) => {
+      const selectedItem = gameDatabase.items.find(
+        (item) => item.id === inventoryEntry.itemId,
+      );
+
+      return {
+        id: inventoryEntry.id,
+        quantity: inventoryEntry.quantity,
+        item: selectedItem,
+      };
+    });
+
+  res.json(characterInventory);
+});
+
+// ==========================
+// Dungeons
+// ==========================
 
 app.get("/api/dungeons", (req, res) => {
   res.json(gameDatabase.dungeons);
 });
 
+app.get("/api/dungeons/:id", (req, res) => {
+  const dungeonId = Number(req.params.id);
+
+  const selectedDungeon = gameDatabase.dungeons.find(
+    (dungeon) => dungeon.id === dungeonId,
+  );
+
+  if (!selectedDungeon) {
+    return res.status(404).json({
+      error: "Dungeon not found",
+    });
+  }
+
+  res.json(selectedDungeon);
+});
+
+// ==========================
+// Enemies
+// ==========================
+
 app.get("/api/enemies", (req, res) => {
   res.json(gameDatabase.enemies);
 });
+
+// ==========================
+// Quests
+// ==========================
 
 app.get("/api/quests", (req, res) => {
   res.json(gameDatabase.quests);
 });
 
+app.get("/api/quests/:id", (req, res) => {
+  const questId = Number(req.params.id);
+
+  const selectedQuest = gameDatabase.quests.find(
+    (quest) => quest.id === questId,
+  );
+
+  if (!selectedQuest) {
+    return res.status(404).json({
+      error: "Quest not found",
+    });
+  }
+
+  res.json(selectedQuest);
+});
+
+// ==========================
+// Events
+// ==========================
+
 app.get("/api/events", (req, res) => {
   res.json(gameDatabase.events);
 });
 
+// ==========================
+// Items
+// ==========================
+
+app.get("/api/items", (req, res) => {
+  res.json(gameDatabase.items);
+});
+
+app.get("/api/items/:id", (req, res) => {
+  const itemId = Number(req.params.id);
+
+  const selectedItem = gameDatabase.items.find((item) => item.id === itemId);
+
+  if (!selectedItem) {
+    return res.status(404).json({
+      error: "Item not found",
+    });
+  }
+
+  res.json(selectedItem);
+});
+
+// ==========================
+// Shop
+// ==========================
+
 app.get("/api/shop", (req, res) => {
   res.json(gameDatabase.shop);
 });
+
+app.post("/api/shop/buy", (req, res) => {
+  const characterId = Number(req.body.characterId);
+  const shopId = Number(req.body.shopId);
+
+  const selectedCharacter = gameDatabase.characters.find(
+    (character) => character.id === characterId,
+  );
+
+  const selectedShopEntry = gameDatabase.shop.find(
+    (shopEntry) => shopEntry.id === shopId,
+  );
+
+  // 1. Character validation
+  if (!selectedCharacter) {
+    return res.status(404).json({
+      error: "Character not found",
+    });
+  }
+
+  // 2. Shop entry validation
+  if (!selectedShopEntry) {
+    return res.status(404).json({
+      error: "Shop item not found",
+    });
+  }
+
+  // 3. Stock validation
+  if (selectedShopEntry.stock <= 0) {
+    return res.status(400).json({
+      error: "This item is out of stock.",
+    });
+  }
+
+  // 4. Gold validation
+  if (selectedCharacter.gold < selectedShopEntry.price) {
+    return res.status(400).json({
+      error: "The character does not have enough gold.",
+    });
+  }
+
+  // 5. Purchased item validation
+  const purchasedItem = gameDatabase.items.find(
+    (item) => item.id === selectedShopEntry.itemId,
+  );
+
+  if (!purchasedItem) {
+    return res.status(404).json({
+      error: "Purchased item not found",
+    });
+  }
+
+  // 6. Modify gold and stock
+  selectedCharacter.gold -= selectedShopEntry.price;
+  selectedShopEntry.stock -= 1;
+
+  // 7. Update inventory
+  const existingInventoryEntry = gameDatabase.inventory.find(
+    (inventoryEntry) =>
+      inventoryEntry.characterId === characterId &&
+      inventoryEntry.itemId === selectedShopEntry.itemId,
+  );
+
+  if (existingInventoryEntry) {
+    existingInventoryEntry.quantity += 1;
+  } else {
+    const newInventoryId =
+      gameDatabase.inventory.length > 0
+        ? Math.max(
+            ...gameDatabase.inventory.map(
+              (inventoryEntry) => inventoryEntry.id,
+            ),
+          ) + 1
+        : 1;
+
+    gameDatabase.inventory.push({
+      id: newInventoryId,
+      characterId: characterId,
+      itemId: selectedShopEntry.itemId,
+      quantity: 1,
+    });
+  }
+
+  // 8. Send response
+  res.json({
+    message: `${selectedCharacter.name} purchased ${purchasedItem.name}`,
+    character: selectedCharacter,
+    shopEntry: selectedShopEntry,
+  });
+});
+
+// ==========================
+// Start server
+// ==========================
 
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);

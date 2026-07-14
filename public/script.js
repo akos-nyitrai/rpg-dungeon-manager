@@ -1,8 +1,10 @@
 loadCharacters();
 loadDungeons();
 loadQuests();
+loadShop();
+loadShopCharacters();
 
 // később
 // loadDashboard();
-// loadShop();
+
 // loadRandomEvent();

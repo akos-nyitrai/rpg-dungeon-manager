@@ -9,9 +9,12 @@
     <link rel="stylesheet" href="style.css" />
 
     <script src="utils.js" defer></script>
+    <script src="inventory.js" defer></script>
     <script src="characters.js" defer></script>
     <script src="dungeons.js" defer></script>
     <script src="quests.js" defer></script>
+    <script src="shop.js" defer></script>
+    <script src="buy.js" defer></script>
     <script src="script.js" defer></script>
   </head>
 
@@ -34,6 +37,22 @@
         <div id="quests"></div>
       </section>
 
+      <section>
+        <h2>Shop</h2>
+
+        <div class="shop-controls">
+          <label for="shop-character-select">Buyer:</label>
+
+          <select id="shop-character-select">
+            <option value="">Select a character</option>
+          </select>
+        </div>
+
+        <div id="shop-message"></div>
+
+        <div id="items"></div>
+      </section>
+
       <p id="error-message"></p>
     </main>
 
@@ -48,6 +67,30 @@
         </button>
 
         <div id="character-details"></div>
+      </div>
+    </div>
+
+    <div id="dungeon-modal" class="modal hidden">
+      <div class="modal-content">
+        <button
+          id="close-dungeon-modal"
+          class="modal-close-button"
+          type="button"
+        >
+          ×
+        </button>
+
+        <div id="dungeon-details"></div>
+      </div>
+    </div>
+
+    <div id="quest-modal" class="modal hidden">
+      <div class="modal-content">
+        <button id="close-quest-modal" class="modal-close-button" type="button">
+          ×
+        </button>
+
+        <div id="quest-details"></div>
       </div>
     </div>
   </body>

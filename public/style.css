@@ -1,6 +1,5 @@
 body {
   max-width: 1400px;
-
   margin: auto;
   padding: 30px;
 
@@ -8,7 +7,6 @@ body {
   background-image: radial-gradient(circle at top, #323232, #181818);
 
   color: white;
-
   font-family: Georgia, serif;
 }
 
@@ -16,7 +14,7 @@ h1 {
   text-align: center;
   margin-bottom: 40px;
 
-  font-size: 40px;
+  font-size: 42px;
   letter-spacing: 3px;
   text-transform: uppercase;
 
@@ -25,11 +23,11 @@ h1 {
 
 h2 {
   margin-bottom: 20px;
+  padding-bottom: 10px;
 
   color: gold;
 
   border-bottom: 2px solid #444;
-  padding-bottom: 10px;
 }
 
 section {
@@ -38,7 +36,8 @@ section {
 
 #characters,
 #dungeons,
-#quests {
+#quests,
+#items {
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
@@ -46,58 +45,172 @@ section {
 
 .card {
   width: 230px;
-  min-height: 190px;
-
   padding: 20px;
 
   box-sizing: border-box;
+  border-radius: 12px;
 
-  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
 
-  transition: 0.2s;
+  transition: 0.25s;
 
-  box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
-}
-
-.character-card {
-  background-color: #303030;
-
-  border: 2px solid #666;
-
-  border-left: 8px solid royalblue;
-}
-
-.dungeon-card {
-  background-color: #252525;
-
-  border: 2px solid darkred;
-
-  border-left: 8px solid crimson;
-}
-
-.quest-card {
-  background-color: #2f2f2f;
-
-  border: 2px solid goldenrod;
-
-  border-left: 8px solid gold;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.55);
 }
 
 .card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 0 20px rgba(255, 215, 0, 0.35);
+
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.35);
+
   cursor: pointer;
+}
+
+.character-card {
+  min-height: 310px;
+
+  background: #303030;
+
+  border: 2px solid #666;
+  border-left: 8px solid royalblue;
+}
+
+.dungeon-card {
+  min-height: 340px;
+
+  background: #252525;
+
+  border: 2px solid darkred;
+  border-left: 8px solid crimson;
+}
+
+.quest-card {
+  min-height: 450px;
+
+  background: #2d2d2d;
+
+  border: 2px solid goldenrod;
+  border-left: 8px solid gold;
+}
+
+.shop-card {
+  min-height: 340px;
+
+  background: #2d2738;
+
+  border: 2px solid #7756c8;
+  border-left: 8px solid mediumpurple;
 }
 
 article h3 {
   margin-top: 0;
+  margin-bottom: 15px;
+
   color: #d8b35d;
-  font-size: 24px;
+
+  font-size: 28px;
 }
 
 article p {
   margin: 6px 0;
+
   color: #d8d8d8;
+}
+
+article ul {
+  margin-top: 8px;
+  margin-bottom: 8px;
+
+  padding-left: 22px;
+}
+
+article li {
+  margin-bottom: 4px;
+}
+
+.quest-description {
+  min-height: 90px;
+}
+
+.details-button,
+.quest-details-button,
+.dungeon-details-button,
+.buy-button {
+  margin-top: auto;
+
+  padding: 10px 15px;
+
+  border-radius: 8px;
+  border: 1px solid #d8b35d;
+
+  background: #1b1b1b;
+  color: #d8b35d;
+
+  font-size: 15px;
+  font-family: inherit;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.details-button:hover,
+.quest-details-button:hover,
+.dungeon-details-button:hover,
+.buy-button:hover {
+  background: #d8b35d;
+  color: #181818;
+}
+
+.buy-button:disabled {
+  border-color: #555;
+
+  background-color: #333;
+  color: #777;
+
+  cursor: not-allowed;
+}
+
+.shop-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 8px;
+}
+
+.shop-controls label {
+  font-weight: bold;
+}
+
+#shop-character-select {
+  padding: 8px 12px;
+
+  border: 1px solid #d8b35d;
+  border-radius: 6px;
+
+  background-color: #181818;
+  color: #d8b35d;
+
+  font-family: inherit;
+  font-size: 16px;
+}
+
+#shop-message {
+  min-height: 26px;
+
+  margin-top: 10px;
+  margin-bottom: 20px;
+
+  font-weight: bold;
+}
+
+.shop-success {
+  color: #79d279;
+}
+
+.shop-error {
+  color: #ff7070;
 }
 
 .modal {
@@ -108,9 +221,11 @@ article p {
   justify-content: center;
   align-items: center;
 
-  background: rgba(0, 0, 0, 0.75);
+  padding: 20px;
 
-  z-index: 1000;
+  background: rgba(0, 0, 0, 0.8);
+
+  z-index: 999;
 }
 
 .modal.hidden {
@@ -120,24 +235,40 @@ article p {
 .modal-content {
   position: relative;
 
-  width: 400px;
-  max-width: calc(100% - 40px);
+  width: 420px;
+  max-width: 100%;
 
   padding: 30px;
 
-  background-color: #252525;
-
-  border: 2px solid #d8b35d;
+  box-sizing: border-box;
   border-radius: 12px;
 
-  box-shadow: 0 0 30px rgba(216, 179, 93, 0.4);
+  background: #252525;
+
+  border: 2px solid #d8b35d;
+
+  box-shadow: 0 0 35px rgba(216, 179, 93, 0.45);
+}
+
+.modal-content h2 {
+  margin-top: 0;
+
+  color: #d8b35d;
+}
+
+.modal-content p {
+  color: #ddd;
+}
+
+.modal-content ul {
+  padding-left: 20px;
 }
 
 .modal-close-button {
   position: absolute;
 
   top: 10px;
-  right: 12px;
+  right: 15px;
 
   border: none;
   background: transparent;
@@ -145,5 +276,78 @@ article p {
   color: #d8b35d;
 
   font-size: 30px;
+
   cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.modal-close-button:hover {
+  color: white;
+}
+
+#error-message {
+  color: #ff7070;
+
+  font-weight: bold;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  body {
+    padding: 20px;
+  }
+
+  #characters,
+  #dungeons,
+  #quests,
+  #items {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .card {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  .shop-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  #shop-character-select {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+.inventory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  margin-top: 15px;
+}
+
+.inventory-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 10px;
+
+  border: 1px solid #555;
+  border-radius: 6px;
+
+  background-color: #1b1b1b;
+}
+
+.inventory-item strong {
+  color: #d8b35d;
 }

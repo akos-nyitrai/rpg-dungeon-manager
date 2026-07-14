@@ -39,8 +39,9 @@ async function loadCharacterDetails(characterId) {
     }
 
     const character = await response.json();
+    const inventory = await loadCharacterInventory(characterId);
 
-    renderCharacterDetails(character);
+    renderCharacterDetails(character, inventory);
     openCharacterModal();
   } catch (error) {
     showError(error.message);
@@ -66,7 +67,6 @@ function renderCharacters(characters) {
 function createCharacterCard(character) {
   return `
     <article class="card character-card">
-
       <h3>${character.name}</h3>
 
       <p>Class: ${character.class}</p>
@@ -82,7 +82,6 @@ function createCharacterCard(character) {
       >
         Details
       </button>
-
     </article>
   `;
 }
@@ -91,7 +90,7 @@ function createCharacterCard(character) {
 // Render modal
 // ==========================
 
-function renderCharacterDetails(character) {
+function renderCharacterDetails(character, inventory) {
   characterDetailsContainer.innerHTML = `
     <h2>${character.name}</h2>
 
@@ -102,6 +101,12 @@ function renderCharacterDetails(character) {
     <p>Attack: ${character.attack}</p>
     <p>Defense: ${character.defense}</p>
     <p>Gold: ${character.gold}</p>
+
+    <h3>Inventory</h3>
+
+    <div class="inventory-list">
+      ${renderCharacterInventory(inventory)}
+    </div>
   `;
 }
 
@@ -133,14 +138,10 @@ function closeCharacterModal() {
   characterModal.classList.add("hidden");
 }
 
-closeCharacterModalButton.addEventListener("click", () => {
-  console.log("Close clicked!");
-  closeCharacterModal();
-});
+closeCharacterModalButton.addEventListener("click", closeCharacterModal);
 
-// Close modal when clicking outside the window
 characterModal.addEventListener("click", (event) => {
   if (event.target === characterModal) {
-    openCharacterModal();
+    closeCharacterModal();
   }
 });
