@@ -129,6 +129,40 @@ app.get("/api/events", (req, res) => {
   res.json(gameDatabase.events);
 });
 
+app.get("/api/events/random", (req, res) => {
+  const randomIndex = Math.floor(Math.random() * gameDatabase.events.length);
+  const randomEvent = gameDatabase.events[randomIndex];
+  res.json(randomEvent);
+});
+// Apply event to selected character
+app.post("/api/events/apply", (req, res) => {
+  const characterId = Number(req.body.characterId);
+  const eventId = Number(req.body.eventId);
+
+  const character = gameDatabase.characters.find(
+    (character) => character.id === characterId,
+  );
+  const event = gameDatabase.events.find((event) => event.id === eventId);
+  if (!character) {
+    return res.status(404).json({
+      error: "Character not found.",
+    });
+  }
+  if (!event) {
+    return res.status(404).json({
+      error: "Event not found.",
+    });
+  }
+  character.hp = Math.max(0, character.hp + event.effect.hp);
+  character.mana = Math.max(0, character.mana + event.effect.mana);
+  character.gold = Math.max(0, character.gold + event.effect.gold);
+  res.json({
+    message: `${event.title} affected ${character.name}!`,
+    character,
+    event,
+  });
+});
+
 // ==========================
 // Items
 // ==========================

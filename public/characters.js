@@ -5,7 +5,7 @@ const characterDetailsContainer = document.querySelector("#character-details");
 const closeCharacterModalButton = document.querySelector(
   "#close-character-modal",
 );
-
+let openCharacterId = null;
 // ==========================
 // Load all characters
 // ==========================
@@ -40,7 +40,7 @@ async function loadCharacterDetails(characterId) {
 
     const character = await response.json();
     const inventory = await loadCharacterInventory(characterId);
-
+    openCharacterId = characterId;
     renderCharacterDetails(character, inventory);
     openCharacterModal();
   } catch (error) {
@@ -136,6 +136,7 @@ function openCharacterModal() {
 
 function closeCharacterModal() {
   characterModal.classList.add("hidden");
+  openCharacterId = null;
 }
 
 closeCharacterModalButton.addEventListener("click", closeCharacterModal);
