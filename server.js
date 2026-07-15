@@ -373,6 +373,10 @@ app.post("/api/reset", (req, res) => {
     gameDatabase[key] = structuredClone(originalGameDatabase[key]);
   }
 
+  for (const quest of gameDatabase.quests) {
+    quest.completed = false;
+  }
+
   res.json({
     message: "Game state reset successfully.",
   });
