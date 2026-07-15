@@ -12,13 +12,7 @@ let openCharacterId = null;
 
 async function loadCharacters() {
   try {
-    const response = await fetch("/api/characters");
-
-    if (!response.ok) {
-      throw new Error("Could not load characters.");
-    }
-
-    const characters = await response.json();
+    const characters = await getCharacters();
 
     renderCharacters(characters);
   } catch (error) {
@@ -32,15 +26,9 @@ async function loadCharacters() {
 
 async function loadCharacterDetails(characterId) {
   try {
-    const response = await fetch(`/api/characters/${characterId}`);
+    const character = await getCharacterById(characterId);
+    const inventory = await getCharacterInventory(characterId);
 
-    if (!response.ok) {
-      throw new Error("Could not load character details.");
-    }
-
-    const character = await response.json();
-    const inventory = await loadCharacterInventory(characterId);
-    openCharacterId = characterId;
     renderCharacterDetails(character, inventory);
     openCharacterModal();
   } catch (error) {

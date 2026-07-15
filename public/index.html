@@ -4,11 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>RPG Dungeon</title>
+    <title>RPG Dungeon Manager</title>
 
     <link rel="stylesheet" href="style.css" />
 
+    <!-- Common files -->
     <script src="utils.js" defer></script>
+    <script src="api.js" defer></script>
+
+    <!-- Feature modules -->
     <script src="inventory.js" defer></script>
     <script src="characters.js" defer></script>
     <script src="dungeons.js" defer></script>
@@ -16,56 +20,223 @@
     <script src="shop.js" defer></script>
     <script src="buy.js" defer></script>
     <script src="events.js" defer></script>
+    <script src="dashboard.js" defer></script>
+
+    <!-- Navigation -->
+    <script src="navigation.js" defer></script>
+    <script src="reset.js" defer></script>
+
+    <!-- Application start -->
     <script src="script.js" defer></script>
   </head>
 
   <body>
-    <h1>RPG Dungeon Manager</h1>
+    <div class="app-layout">
+      <!-- Sidebar -->
 
-    <main>
-      <section>
-        <h2>Characters</h2>
-        <div id="characters" class="characters-container"></div>
-      </section>
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-logo">⚔</div>
 
-      <section>
-        <h2>Dungeons</h2>
-        <div id="dungeons"></div>
-      </section>
-
-      <section>
-        <h2>Quests</h2>
-        <div id="quests"></div>
-      </section>
-
-      <section>
-        <h2>Shop</h2>
-
-        <div class="shop-controls">
-          <label for="shop-character-select">Buyer:</label>
-
-          <select id="shop-character-select">
-            <option value="">Select a character</option>
-          </select>
+          <div class="sidebar-title">
+            <h1>RPG Dungeon</h1>
+            <p>Adventure Manager</p>
+          </div>
         </div>
 
-        <div id="shop-message"></div>
+        <nav class="sidebar-navigation">
+          <button
+            type="button"
+            class="navigation-button active"
+            data-section="dashboard-section"
+          >
+            <span class="navigation-icon">🏠</span>
+            <span>Dashboard</span>
+          </button>
 
-        <div id="items"></div>
-      </section>
-      <section>
-        <h2>Random Event</h2>
-        <div class="event-controls">
-          <label for="event-character-select">Character:</label>
-          <select id="event-character-select">
-            <option value="">Select a character</option>
-          </select>
+          <button
+            type="button"
+            class="navigation-button"
+            data-section="characters-section"
+          >
+            <span class="navigation-icon">🧙</span>
+            <span>Characters</span>
+          </button>
+
+          <button
+            type="button"
+            class="navigation-button"
+            data-section="dungeons-section"
+          >
+            <span class="navigation-icon">🏰</span>
+            <span>Dungeons</span>
+          </button>
+
+          <button
+            type="button"
+            class="navigation-button"
+            data-section="quests-section"
+          >
+            <span class="navigation-icon">📜</span>
+            <span>Quests</span>
+          </button>
+
+          <button
+            type="button"
+            class="navigation-button"
+            data-section="shop-section"
+          >
+            <span class="navigation-icon">🛒</span>
+            <span>Shop</span>
+          </button>
+
+          <button
+            type="button"
+            class="navigation-button"
+            data-section="events-section"
+          >
+            <span class="navigation-icon">🎲</span>
+            <span>Events</span>
+          </button>
+
+          <button
+            id="reset-game-button"
+            type="button"
+            class="reset-game-button"
+          >
+            <span class="navigation-icon">🔄</span>
+            <span>World Reset</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>RPG Dungeon Manager</p>
+          <span>Version 1.0</span>
         </div>
-        <button id="generate-event-button" type="button">Generate Event</button>
-        <div id="event-container"></div>
-      </section>
-      <p id="error-message"></p>
-    </main>
+      </aside>
+
+      <!-- Main content -->
+
+      <main class="main-content">
+        <!-- Dashboard -->
+
+        <section id="dashboard-section" class="page-section active-section">
+          <header class="section-header">
+            <div>
+              <p class="section-label">Overview</p>
+              <h2>Dashboard</h2>
+            </div>
+          </header>
+
+          <div id="dashboard"></div>
+        </section>
+
+        <!-- Characters -->
+
+        <section id="characters-section" class="page-section hidden-section">
+          <header class="section-header">
+            <div>
+              <p class="section-label">Heroes</p>
+              <h2>Characters</h2>
+            </div>
+          </header>
+
+          <div id="characters"></div>
+        </section>
+
+        <!-- Dungeons -->
+
+        <section id="dungeons-section" class="page-section hidden-section">
+          <header class="section-header">
+            <div>
+              <p class="section-label">Dangerous places</p>
+              <h2>Dungeons</h2>
+            </div>
+          </header>
+
+          <div id="dungeons"></div>
+        </section>
+
+        <!-- Quests -->
+
+        <section id="quests-section" class="page-section hidden-section">
+          <header class="section-header">
+            <div>
+              <p class="section-label">Adventures</p>
+              <h2>Quests</h2>
+            </div>
+          </header>
+
+          <div class="quest-controls control-panel">
+            <label for="quest-character-select"> Character </label>
+
+            <select id="quest-character-select">
+              <option value="">Select a character</option>
+            </select>
+          </div>
+
+          <div id="quest-message" class="action-message"></div>
+
+          <div id="quests"></div>
+        </section>
+
+        <!-- Shop -->
+
+        <section id="shop-section" class="page-section hidden-section">
+          <header class="section-header">
+            <div>
+              <p class="section-label">Equipment and supplies</p>
+              <h2>Shop</h2>
+            </div>
+          </header>
+
+          <div class="shop-controls control-panel">
+            <label for="shop-character-select"> Buyer </label>
+
+            <select id="shop-character-select">
+              <option value="">Select a character</option>
+            </select>
+          </div>
+
+          <div id="shop-message" class="action-message"></div>
+
+          <div id="items"></div>
+        </section>
+
+        <!-- Events -->
+
+        <section id="events-section" class="page-section hidden-section">
+          <header class="section-header">
+            <div>
+              <p class="section-label">Unexpected encounters</p>
+              <h2>Random Events</h2>
+            </div>
+          </header>
+
+          <div class="event-controls control-panel">
+            <label for="event-character-select"> Character </label>
+
+            <select id="event-character-select">
+              <option value="">Select a character</option>
+            </select>
+
+            <button
+              id="generate-event-button"
+              class="primary-action-button"
+              type="button"
+            >
+              Generate Event
+            </button>
+          </div>
+
+          <div id="event-container"></div>
+        </section>
+
+        <p id="error-message"></p>
+      </main>
+    </div>
+
+    <!-- Character modal -->
 
     <div id="character-modal" class="modal hidden">
       <div class="modal-content">
@@ -81,6 +252,8 @@
       </div>
     </div>
 
+    <!-- Dungeon modal -->
+
     <div id="dungeon-modal" class="modal hidden">
       <div class="modal-content">
         <button
@@ -94,6 +267,8 @@
         <div id="dungeon-details"></div>
       </div>
     </div>
+
+    <!-- Quest modal -->
 
     <div id="quest-modal" class="modal hidden">
       <div class="modal-content">

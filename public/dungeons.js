@@ -10,13 +10,7 @@ const closeDungeonModalButton = document.querySelector("#close-dungeon-modal");
 
 async function loadDungeons() {
   try {
-    const response = await fetch("/api/dungeons");
-
-    if (!response.ok) {
-      throw new Error("Could not load dungeons.");
-    }
-
-    const dungeons = await response.json();
+    const dungeons = await getDungeons();
 
     renderDungeons(dungeons);
   } catch (error) {
@@ -30,13 +24,7 @@ async function loadDungeons() {
 
 async function loadDungeonDetails(dungeonId) {
   try {
-    const response = await fetch(`/api/dungeons/${dungeonId}`);
-
-    if (!response.ok) {
-      throw new Error("Could not load dungeon details.");
-    }
-
-    const dungeon = await response.json();
+    const dungeon = await getDungeonById(dungeonId);
 
     renderDungeonDetails(dungeon);
     openDungeonModal();

@@ -54,30 +54,14 @@ function addBuyButtonEvents() {
 
 async function buyItem(characterId, shopId) {
   try {
-    const response = await fetch("/api/shop/buy", {
-      method: "POST",
-
-      headers: {
-        "Content-Type": "application/json",
-      },
-
-      body: JSON.stringify({
-        characterId: Number(characterId),
-        shopId: Number(shopId),
-      }),
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.error);
-    }
+    const result = await buyShopItem(characterId, shopId);
 
     showShopMessage(result.message, false);
 
     await loadShop();
     await loadShopCharacters();
     await loadCharacters();
+    await loadDashBoard();
   } catch (error) {
     showShopMessage(error.message, true);
   }

@@ -4,19 +4,17 @@ const questModal = document.querySelector("#quest-modal");
 const questDetailsContainer = document.querySelector("#quest-details");
 const closeQuestModalButton = document.querySelector("#close-quest-modal");
 
+const questCharacterSelect = document.querySelector("#quest-character-select");
+
+const questMessage = document.querySelector("#quest-message");
+
 // ==========================
 // Load all quests
 // ==========================
 
 async function loadQuests() {
   try {
-    const response = await fetch("/api/quests");
-
-    if (!response.ok) {
-      throw new Error("Could not load quests.");
-    }
-
-    const quests = await response.json();
+    const quests = await getQuests();
 
     renderQuests(quests);
   } catch (error) {
@@ -30,19 +28,47 @@ async function loadQuests() {
 
 async function loadQuestDetails(questId) {
   try {
-    const response = await fetch(`/api/quests/${questId}`);
-
-    if (!response.ok) {
-      throw new Error("Could not load quest details.");
-    }
-
-    const quest = await response.json();
+    const quest = await getQuestById(questId);
 
     renderQuestDetails(quest);
     openQuestModal();
   } catch (error) {
     showError(error.message);
   }
+}
+
+// ==========================
+// Load characters for quests
+// ==========================
+
+async function loadQuestCharacters() {
+  try {
+    const characters = await getCharacters();
+
+    renderQuestCharacterOptions(characters);
+  } catch (error) {
+    showQuestMessage(error.message, true);
+  }
+}
+
+// ==========================
+// Render character selector
+// ==========================
+
+function renderQuestCharacterOptions(characters) {
+  questCharacterSelect.innerHTML = `
+    <option value="">Select a character</option>
+
+    ${characters
+      .map(
+        (character) => `
+          <option value="${character.id}">
+            ${character.name} - Level ${character.level}
+          </option>
+        `,
+      )
+      .join("")}
+  `;
 }
 
 // ==========================
@@ -55,6 +81,7 @@ function renderQuests(quests) {
     .join("");
 
   addQuestDetailsButtonEvents();
+  addCompleteQuestButtonEvents();
 }
 
 // ==========================
@@ -73,7 +100,7 @@ function createQuestCard(quest) {
       <p>Required level: ${quest.requiredLevel}</p>
       <p>Gold reward: ${quest.rewardGold}</p>
       <p>XP reward: ${quest.rewardXp}</p>
-      <p>Completed: ${quest.completed ? "Yes" : "No"}</p>
+      <p>Status: ${quest.completed ? "Completed" : "Active"}</p>
 
       <button
         type="button"
@@ -82,12 +109,21 @@ function createQuestCard(quest) {
       >
         Details
       </button>
+
+      <button
+        type="button"
+        class="complete-quest-button"
+        data-quest-id="${quest.id}"
+        ${quest.completed ? "disabled" : ""}
+      >
+        ${quest.completed ? "Completed" : "Complete Quest"}
+      </button>
     </article>
   `;
 }
 
 // ==========================
-// Render quest modal
+// Render quest details
 // ==========================
 
 function renderQuestDetails(quest) {
@@ -106,7 +142,7 @@ function renderQuestDetails(quest) {
 }
 
 // ==========================
-// Button events
+// Quest details button events
 // ==========================
 
 function addQuestDetailsButtonEvents() {
@@ -120,6 +156,66 @@ function addQuestDetailsButtonEvents() {
 
       loadQuestDetails(questId);
     });
+  }
+}
+
+// ==========================
+// Complete quest button events
+// ==========================
+
+function addCompleteQuestButtonEvents() {
+  const completeQuestButtons = document.querySelectorAll(
+    ".complete-quest-button",
+  );
+
+  for (const button of completeQuestButtons) {
+    button.addEventListener("click", () => {
+      const characterId = questCharacterSelect.value;
+      const questId = button.dataset.questId;
+
+      if (!characterId) {
+        showQuestMessage("Please select a character first.", true);
+
+        return;
+      }
+
+      completeSelectedQuest(characterId, questId);
+    });
+  }
+}
+
+// ==========================
+// Complete selected quest
+// ==========================
+
+async function completeSelectedQuest(characterId, questId) {
+  try {
+    const result = await completeQuestApi(characterId, questId);
+
+    showQuestMessage(result.message, false);
+
+    await loadCharacters();
+    await loadQuests();
+    await loadQuestCharacters();
+    await loadDashBoard();
+  } catch (error) {
+    showQuestMessage(error.message, true);
+  }
+}
+
+// ==========================
+// Quest message
+// ==========================
+
+function showQuestMessage(message, isError) {
+  questMessage.textContent = message;
+
+  if (isError) {
+    questMessage.classList.add("quest-error");
+    questMessage.classList.remove("quest-success");
+  } else {
+    questMessage.classList.add("quest-success");
+    questMessage.classList.remove("quest-error");
   }
 }
 

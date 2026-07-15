@@ -1,6 +1,8 @@
 const express = require("express");
 const gameDatabase = require("./data.json");
 
+const originalGameDatabase = structuredClone(gameDatabase);
+
 const app = express();
 const PORT = 8080;
 
@@ -119,6 +121,85 @@ app.get("/api/quests/:id", (req, res) => {
   }
 
   res.json(selectedQuest);
+});
+
+app.post("/api/quests/complete", (req, res) => {
+  const questId = Number(req.body.questId);
+  const characterId = Number(req.body.characterId);
+
+  const selectedCharacter = gameDatabase.characters.find(
+    (character) => character.id === characterId,
+  );
+  const selectedQuest = gameDatabase.quests.find(
+    (quest) => quest.id === questId,
+  );
+  if (!selectedCharacter) {
+    return res.status(404).json({
+      error: "Character not found.",
+    });
+  }
+  if (!selectedQuest) {
+    return res.status(404).json({
+      error: "Quest not found.",
+    });
+  }
+  if (selectedQuest.completed) {
+    return res.status(400).json({
+      error: "This quest has already been completed.",
+    });
+  }
+  const rewardItem = gameDatabase.items.find(
+    (item) => item.id === selectedQuest.rewardItemId,
+  );
+
+  if (selectedCharacter.level < selectedQuest.requiredLevel) {
+    return res.status(400).json({
+      error: "The character level is too low for this quest.",
+    });
+  }
+  if (selectedQuest.rewardItemId && !rewardItem) {
+    return res.status(404).json({
+      error: "Item not found.",
+    });
+  }
+  selectedCharacter.gold += selectedQuest.rewardGold;
+  selectedCharacter.xp += selectedQuest.rewardXp;
+
+  if (rewardItem) {
+    const existingInventoryEntry = gameDatabase.inventory.find(
+      (inventoryEntry) =>
+        inventoryEntry.characterId === characterId &&
+        inventoryEntry.itemId === rewardItem.id,
+    );
+
+    if (existingInventoryEntry) {
+      existingInventoryEntry.quantity += 1;
+    } else {
+      const newInventoryId =
+        gameDatabase.inventory.length > 0
+          ? Math.max(
+              ...gameDatabase.inventory.map(
+                (inventoryEntry) => inventoryEntry.id,
+              ),
+            ) + 1
+          : 1;
+
+      gameDatabase.inventory.push({
+        id: newInventoryId,
+        characterId: characterId,
+        itemId: rewardItem.id,
+        quantity: 1,
+      });
+    }
+  }
+  selectedQuest.completed = true;
+
+  res.json({
+    message: `${selectedCharacter.name} completed ${selectedQuest.name}.`,
+    character: selectedCharacter,
+    quest: selectedQuest,
+    rewardItem: rewardItem || null,
+  });
 });
 
 // ==========================
@@ -280,6 +361,20 @@ app.post("/api/shop/buy", (req, res) => {
     message: `${selectedCharacter.name} purchased ${purchasedItem.name}`,
     character: selectedCharacter,
     shopEntry: selectedShopEntry,
+  });
+});
+
+// ==========================
+// Reset Server
+// ==========================
+
+app.post("/api/reset", (req, res) => {
+  for (const key of Object.keys(originalGameDatabase)) {
+    gameDatabase[key] = structuredClone(originalGameDatabase[key]);
+  }
+
+  res.json({
+    message: "Game state reset successfully.",
   });
 });
 
