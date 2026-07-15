@@ -22,7 +22,7 @@
     <script src="events.js" defer></script>
     <script src="dashboard.js" defer></script>
 
-    <!-- Navigation -->
+    <!-- Interface -->
     <script src="navigation.js" defer></script>
     <script src="reset.js" defer></script>
 
@@ -31,8 +31,15 @@
   </head>
 
   <body>
+    <video class="background-video" autoplay muted loop playsinline>
+      <source src="/assets/video/dungeon_rpg_web.mp4" type="video/mp4" />
+    </video>
+
+    <div class="background-overlay"></div>
     <div class="app-layout">
-      <!-- Sidebar -->
+      <!-- ==========================
+           Sidebar 
+      =========================== -->
 
       <aside class="sidebar">
         <div class="sidebar-header">
@@ -115,7 +122,9 @@
         </div>
       </aside>
 
-      <!-- Main content -->
+      <!-- ==========================
+           Main content
+      =========================== -->
 
       <main class="main-content">
         <!-- Dashboard -->
@@ -123,8 +132,13 @@
         <section id="dashboard-section" class="page-section active-section">
           <header class="section-header">
             <div>
-              <p class="section-label">Overview</p>
+              <p class="section-label">World overview</p>
+
               <h2>Dashboard</h2>
+
+              <p class="section-description">
+                Track your heroes, quests and current world status.
+              </p>
             </div>
           </header>
 
@@ -137,7 +151,12 @@
           <header class="section-header">
             <div>
               <p class="section-label">Heroes</p>
+
               <h2>Characters</h2>
+
+              <p class="section-description">
+                Review your heroes, their statistics and inventories.
+              </p>
             </div>
           </header>
 
@@ -150,7 +169,12 @@
           <header class="section-header">
             <div>
               <p class="section-label">Dangerous places</p>
+
               <h2>Dungeons</h2>
+
+              <p class="section-description">
+                Explore dangerous locations and discover their rewards.
+              </p>
             </div>
           </header>
 
@@ -163,7 +187,12 @@
           <header class="section-header">
             <div>
               <p class="section-label">Adventures</p>
+
               <h2>Quests</h2>
+
+              <p class="section-description">
+                Choose a hero and complete quests to earn rewards.
+              </p>
             </div>
           </header>
 
@@ -186,7 +215,12 @@
           <header class="section-header">
             <div>
               <p class="section-label">Equipment and supplies</p>
+
               <h2>Shop</h2>
+
+              <p class="section-description">
+                Purchase weapons, armor and useful equipment for your heroes.
+              </p>
             </div>
           </header>
 
@@ -209,7 +243,12 @@
           <header class="section-header">
             <div>
               <p class="section-label">Unexpected encounters</p>
+
               <h2>Random Events</h2>
+
+              <p class="section-description">
+                Select a character and discover what fate has prepared.
+              </p>
             </div>
           </header>
 
@@ -232,11 +271,15 @@
           <div id="event-container"></div>
         </section>
 
+        <!-- Global error message -->
+
         <p id="error-message"></p>
       </main>
     </div>
 
-    <!-- Character modal -->
+    <!-- ==========================
+         Character modal
+    =========================== -->
 
     <div id="character-modal" class="modal hidden">
       <div class="modal-content">
@@ -244,6 +287,7 @@
           id="close-character-modal"
           class="modal-close-button"
           type="button"
+          aria-label="Close character details"
         >
           ×
         </button>
@@ -252,7 +296,9 @@
       </div>
     </div>
 
-    <!-- Dungeon modal -->
+    <!-- ==========================
+         Dungeon modal
+    =========================== -->
 
     <div id="dungeon-modal" class="modal hidden">
       <div class="modal-content">
@@ -260,6 +306,7 @@
           id="close-dungeon-modal"
           class="modal-close-button"
           type="button"
+          aria-label="Close dungeon details"
         >
           ×
         </button>
@@ -268,11 +315,18 @@
       </div>
     </div>
 
-    <!-- Quest modal -->
+    <!-- ==========================
+         Quest modal
+    =========================== -->
 
     <div id="quest-modal" class="modal hidden">
       <div class="modal-content">
-        <button id="close-quest-modal" class="modal-close-button" type="button">
+        <button
+          id="close-quest-modal"
+          class="modal-close-button"
+          type="button"
+          aria-label="Close quest details"
+        >
           ×
         </button>
 
