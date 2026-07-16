@@ -92,6 +92,7 @@ function renderDungeonDetails(dungeon) {
       <li>${dungeon.rewardGold} gold</li>
       <li>${dungeon.rewardXp} XP</li>
     </ul>
+    <p><strong>Enemies:</strong> ${dungeon.enemyCount}</p>
   `;
 }
 

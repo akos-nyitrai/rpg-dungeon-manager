@@ -88,8 +88,13 @@ app.get("/api/dungeons/:id", (req, res) => {
       error: "Dungeon not found",
     });
   }
-
-  res.json(selectedDungeon);
+  const enemyCount = gameDatabase.enemies.filter(
+    (enemy) => enemy.dungeonId === dungeonId,
+  ).length;
+  res.json({
+    ...selectedDungeon,
+    enemyCount: enemyCount,
+  });
 });
 
 // ==========================
