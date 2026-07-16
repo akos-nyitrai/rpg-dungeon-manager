@@ -97,6 +97,25 @@ app.get("/api/dungeons/:id", (req, res) => {
   });
 });
 
+app.get("/api/dungeons/:id/enemies", (req, res) => {
+  const dungeonId = Number(req.params.id);
+
+  const selectedDungeon = gameDatabase.dungeons.find(
+    (dungeon) => dungeon.id === dungeonId,
+  );
+
+  if (!selectedDungeon) {
+    return res.status(404).json({
+      error: "Dungeon not found.",
+    });
+  }
+
+  const dungeonEnemies = gameDatabase.enemies.filter(
+    (enemy) => enemy.dungeonId === dungeonId,
+  );
+
+  res.json(dungeonEnemies);
+});
 // ==========================
 // Enemies
 // ==========================

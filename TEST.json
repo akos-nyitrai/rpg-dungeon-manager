@@ -1,0 +1,1372 @@
+{
+  "game": {
+    "title": "RPG Dungeon Manager",
+    "worldName": "Eldoria",
+    "maximumLevel": 20,
+    "startingLevel": 1,
+    "startingGold": 100,
+    "baseXpRequirement": 100
+  },
+  "classes": [
+    {
+      "id": 1,
+      "name": "Paladin",
+      "role": "Tank",
+      "resourceType": "Mana",
+      "startingStats": {
+        "hp": 135,
+        "mana": 60,
+        "attack": 11,
+        "defense": 14
+      },
+      "growthPerLevel": {
+        "hp": 18,
+        "mana": 8,
+        "attack": 2,
+        "defense": 3
+      },
+      "description": "A holy warrior with strong defense and balanced support abilities."
+    },
+    {
+      "id": 2,
+      "name": "Mage",
+      "role": "Ranged Damage",
+      "resourceType": "Mana",
+      "startingStats": {
+        "hp": 85,
+        "mana": 150,
+        "attack": 16,
+        "defense": 6
+      },
+      "growthPerLevel": {
+        "hp": 9,
+        "mana": 20,
+        "attack": 4,
+        "defense": 1
+      },
+      "description": "A fragile spellcaster with high mana and powerful magical attacks."
+    },
+    {
+      "id": 3,
+      "name": "Rogue",
+      "role": "Melee Damage",
+      "resourceType": "Energy",
+      "startingStats": {
+        "hp": 105,
+        "mana": 70,
+        "attack": 15,
+        "defense": 9
+      },
+      "growthPerLevel": {
+        "hp": 12,
+        "mana": 8,
+        "attack": 4,
+        "defense": 2
+      },
+      "description": "A fast melee fighter focused on burst damage and agility."
+    },
+    {
+      "id": 4,
+      "name": "Warrior",
+      "role": "Tank",
+      "resourceType": "Rage",
+      "startingStats": {
+        "hp": 150,
+        "mana": 30,
+        "attack": 13,
+        "defense": 15
+      },
+      "growthPerLevel": {
+        "hp": 22,
+        "mana": 3,
+        "attack": 3,
+        "defense": 3
+      },
+      "description": "A durable frontline fighter with high health and reliable physical damage."
+    },
+    {
+      "id": 5,
+      "name": "Priest",
+      "role": "Healer",
+      "resourceType": "Mana",
+      "startingStats": {
+        "hp": 95,
+        "mana": 145,
+        "attack": 9,
+        "defense": 8
+      },
+      "growthPerLevel": {
+        "hp": 10,
+        "mana": 18,
+        "attack": 2,
+        "defense": 2
+      },
+      "description": "A supportive healer who restores allies and uses holy magic."
+    },
+    {
+      "id": 6,
+      "name": "Hunter",
+      "role": "Ranged Damage",
+      "resourceType": "Focus",
+      "startingStats": {
+        "hp": 115,
+        "mana": 80,
+        "attack": 15,
+        "defense": 10
+      },
+      "growthPerLevel": {
+        "hp": 14,
+        "mana": 8,
+        "attack": 3,
+        "defense": 2
+      },
+      "description": "A ranged fighter skilled with bows, traps and wilderness survival."
+    },
+    {
+      "id": 7,
+      "name": "Necromancer",
+      "role": "Ranged Damage",
+      "resourceType": "Mana",
+      "startingStats": {
+        "hp": 90,
+        "mana": 165,
+        "attack": 17,
+        "defense": 7
+      },
+      "growthPerLevel": {
+        "hp": 9,
+        "mana": 21,
+        "attack": 4,
+        "defense": 1
+      },
+      "description": "A dark spellcaster who commands death magic and summoned creatures."
+    },
+    {
+      "id": 8,
+      "name": "Berserker",
+      "role": "Melee Damage",
+      "resourceType": "Rage",
+      "startingStats": {
+        "hp": 155,
+        "mana": 15,
+        "attack": 17,
+        "defense": 8
+      },
+      "growthPerLevel": {
+        "hp": 21,
+        "mana": 2,
+        "attack": 4,
+        "defense": 1
+      },
+      "description": "An aggressive melee fighter with extreme damage and limited defense."
+    },
+    {
+      "id": 9,
+      "name": "Druid",
+      "role": "Hybrid",
+      "resourceType": "Mana",
+      "startingStats": {
+        "hp": 110,
+        "mana": 125,
+        "attack": 12,
+        "defense": 10
+      },
+      "growthPerLevel": {
+        "hp": 14,
+        "mana": 14,
+        "attack": 3,
+        "defense": 2
+      },
+      "description": "A versatile nature caster capable of damage, healing and transformation."
+    },
+    {
+      "id": 10,
+      "name": "Monk",
+      "role": "Hybrid",
+      "resourceType": "Energy",
+      "startingStats": {
+        "hp": 125,
+        "mana": 85,
+        "attack": 14,
+        "defense": 12
+      },
+      "growthPerLevel": {
+        "hp": 16,
+        "mana": 9,
+        "attack": 3,
+        "defense": 3
+      },
+      "description": "A disciplined martial artist balancing offense, defense and self-healing."
+    }
+  ],
+  "characters": [
+    {
+      "id": 1,
+      "name": "Arthas",
+      "classId": 1,
+      "class": "Paladin",
+      "level": 1,
+      "xp": 0,
+      "xpToNextLevel": 100,
+      "baseHp": 135,
+      "baseMana": 60,
+      "baseAttack": 11,
+      "baseDefense": 14,
+      "hp": 135,
+      "maxHp": 135,
+      "mana": 60,
+      "maxMana": 60,
+      "attack": 11,
+      "defense": 14,
+      "gold": 100,
+      "status": "Available",
+      "equipment": {
+        "weapon": null,
+        "armor": null,
+        "shield": null,
+        "accessory": null
+      }
+    },
+    {
+      "id": 2,
+      "name": "Lyra",
+      "classId": 2,
+      "class": "Mage",
+      "level": 1,
+      "xp": 0,
+      "xpToNextLevel": 100,
+      "baseHp": 85,
+      "baseMana": 150,
+      "baseAttack": 16,
+      "baseDefense": 6,
+      "hp": 85,
+      "maxHp": 85,
+      "mana": 150,
+      "maxMana": 150,
+      "attack": 16,
+      "defense": 6,
+      "gold": 100,
+      "status": "Available",
+      "equipment": {
+        "weapon": null,
+        "armor": null,
+        "shield": null,
+        "accessory": null
+      }
+    },
+    {
+      "id": 3,
+      "name": "Kael",
+      "classId": 3,
+      "class": "Rogue",
+      "level": 1,
+      "xp": 0,
+      "xpToNextLevel": 100,
+      "baseHp": 105,
+      "baseMana": 70,
+      "baseAttack": 15,
+      "baseDefense": 9,
+      "hp": 105,
+      "maxHp": 105,
+      "mana": 70,
+      "maxMana": 70,
+      "attack": 15,
+      "defense": 9,
+      "gold": 100,
+      "status": "Available",
+      "equipment": {
+        "weapon": null,
+        "armor": null,
+        "shield": null,
+        "accessory": null
+      }
+    },
+    {
+      "id": 4,
+      "name": "Thorin",
+      "classId": 4,
+      "class": "Warrior",
+      "level": 1,
+      "xp": 0,
+      "xpToNextLevel": 100,
+      "baseHp": 150,
+      "baseMana": 30,
+      "baseAttack": 13,
+      "baseDefense": 15,
+      "hp": 150,
+      "maxHp": 150,
+      "mana": 30,
+      "maxMana": 30,
+      "attack": 13,
+      "defense": 15,
+      "gold": 100,
+      "status": "Available",
+      "equipment": {
+        "weapon": null,
+        "armor": null,
+        "shield": null,
+        "accessory": null
+      }
+    },
+    {
+      "id": 5,
+      "name": "Selene",
+      "classId": 5,
+      "class": "Priest",
+      "level": 1,
+      "xp": 0,
+      "xpToNextLevel": 100,
+      "baseHp": 95,
+      "baseMana": 145,
+      "baseAttack": 9,
+      "baseDefense": 8,
+      "hp": 95,
+      "maxHp": 95,
+      "mana": 145,
+      "maxMana": 145,
+      "attack": 9,
+      "defense": 8,
+      "gold": 100,
+      "status": "Available",
+      "equipment": {
+        "weapon": null,
+        "armor": null,
+        "shield": null,
+        "accessory": null
+      }
+    },
+    {
+      "id": 6,
+      "name": "Fenrir",
+      "classId": 6,
+      "class": "Hunter",
+      "level": 1,
+      "xp": 0,
+      "xpToNextLevel": 100,
+      "baseHp": 115,
+      "baseMana": 80,
+      "baseAttack": 15,
+      "baseDefense": 10,
+      "hp": 115,
+      "maxHp": 115,
+      "mana": 80,
+      "maxMana": 80,
+      "attack": 15,
+      "defense": 10,
+      "gold": 100,
+      "status": "Available",
+      "equipment": {
+        "weapon": null,
+        "armor": null,
+        "shield": null,
+        "accessory": null
+      }
+    },
+    {
+      "id": 7,
+      "name": "Morgana",
+      "classId": 7,
+      "class": "Necromancer",
+      "level": 1,
+      "xp": 0,
+      "xpToNextLevel": 100,
+      "baseHp": 90,
+      "baseMana": 165,
+      "baseAttack": 17,
+      "baseDefense": 7,
+      "hp": 90,
+      "maxHp": 90,
+      "mana": 165,
+      "maxMana": 165,
+      "attack": 17,
+      "defense": 7,
+      "gold": 100,
+      "status": "Available",
+      "equipment": {
+        "weapon": null,
+        "armor": null,
+        "shield": null,
+        "accessory": null
+      }
+    },
+    {
+      "id": 8,
+      "name": "Bjorn",
+      "classId": 8,
+      "class": "Berserker",
+      "level": 1,
+      "xp": 0,
+      "xpToNextLevel": 100,
+      "baseHp": 155,
+      "baseMana": 15,
+      "baseAttack": 17,
+      "baseDefense": 8,
+      "hp": 155,
+      "maxHp": 155,
+      "mana": 15,
+      "maxMana": 15,
+      "attack": 17,
+      "defense": 8,
+      "gold": 100,
+      "status": "Available",
+      "equipment": {
+        "weapon": null,
+        "armor": null,
+        "shield": null,
+        "accessory": null
+      }
+    },
+    {
+      "id": 9,
+      "name": "Aeris",
+      "classId": 9,
+      "class": "Druid",
+      "level": 1,
+      "xp": 0,
+      "xpToNextLevel": 100,
+      "baseHp": 110,
+      "baseMana": 125,
+      "baseAttack": 12,
+      "baseDefense": 10,
+      "hp": 110,
+      "maxHp": 110,
+      "mana": 125,
+      "maxMana": 125,
+      "attack": 12,
+      "defense": 10,
+      "gold": 100,
+      "status": "Available",
+      "equipment": {
+        "weapon": null,
+        "armor": null,
+        "shield": null,
+        "accessory": null
+      }
+    },
+    {
+      "id": 10,
+      "name": "Liam",
+      "classId": 10,
+      "class": "Monk",
+      "level": 1,
+      "xp": 0,
+      "xpToNextLevel": 100,
+      "baseHp": 125,
+      "baseMana": 85,
+      "baseAttack": 14,
+      "baseDefense": 12,
+      "hp": 125,
+      "maxHp": 125,
+      "mana": 85,
+      "maxMana": 85,
+      "attack": 14,
+      "defense": 12,
+      "gold": 100,
+      "status": "Available",
+      "equipment": {
+        "weapon": null,
+        "armor": null,
+        "shield": null,
+        "accessory": null
+      }
+    }
+  ],
+  "dungeons": [
+    {
+      "id": 1,
+      "name": "Goblin Cave",
+      "difficulty": "Easy",
+      "requiredLevel": 1,
+      "rewardGold": 60,
+      "rewardXp": 40
+    },
+    {
+      "id": 2,
+      "name": "Skeleton Crypt",
+      "difficulty": "Easy",
+      "requiredLevel": 2,
+      "rewardGold": 80,
+      "rewardXp": 60
+    },
+    {
+      "id": 3,
+      "name": "Spider Nest",
+      "difficulty": "Easy",
+      "requiredLevel": 2,
+      "rewardGold": 90,
+      "rewardXp": 70
+    },
+    {
+      "id": 4,
+      "name": "Haunted Forest",
+      "difficulty": "Medium",
+      "requiredLevel": 3,
+      "rewardGold": 140,
+      "rewardXp": 120
+    },
+    {
+      "id": 5,
+      "name": "Ancient Temple",
+      "difficulty": "Medium",
+      "requiredLevel": 4,
+      "rewardGold": 180,
+      "rewardXp": 150
+    },
+    {
+      "id": 6,
+      "name": "Orc Camp",
+      "difficulty": "Medium",
+      "requiredLevel": 4,
+      "rewardGold": 220,
+      "rewardXp": 180
+    },
+    {
+      "id": 7,
+      "name": "Forgotten Mine",
+      "difficulty": "Hard",
+      "requiredLevel": 5,
+      "rewardGold": 260,
+      "rewardXp": 230
+    },
+    {
+      "id": 8,
+      "name": "Ice Cavern",
+      "difficulty": "Hard",
+      "requiredLevel": 6,
+      "rewardGold": 320,
+      "rewardXp": 280
+    },
+    {
+      "id": 9,
+      "name": "Dragon Peak",
+      "difficulty": "Extreme",
+      "requiredLevel": 7,
+      "rewardGold": 500,
+      "rewardXp": 500
+    },
+    {
+      "id": 10,
+      "name": "Demon Fortress",
+      "difficulty": "Nightmare",
+      "requiredLevel": 8,
+      "rewardGold": 800,
+      "rewardXp": 800
+    }
+  ],
+  "enemies": [
+    {
+      "id": 1,
+      "name": "Goblin",
+      "hp": 50,
+      "attack": 8,
+      "defense": 3,
+      "dungeonId": 1
+    },
+    {
+      "id": 2,
+      "name": "Goblin Archer",
+      "hp": 45,
+      "attack": 10,
+      "defense": 2,
+      "dungeonId": 1
+    },
+    {
+      "id": 3,
+      "name": "Skeleton",
+      "hp": 70,
+      "attack": 12,
+      "defense": 6,
+      "dungeonId": 2
+    },
+    {
+      "id": 4,
+      "name": "Skeleton Mage",
+      "hp": 65,
+      "attack": 18,
+      "defense": 4,
+      "dungeonId": 2
+    },
+    {
+      "id": 5,
+      "name": "Giant Spider",
+      "hp": 90,
+      "attack": 16,
+      "defense": 8,
+      "dungeonId": 3
+    },
+    {
+      "id": 6,
+      "name": "Forest Troll",
+      "hp": 140,
+      "attack": 24,
+      "defense": 12,
+      "dungeonId": 4
+    },
+    {
+      "id": 7,
+      "name": "Orc Warrior",
+      "hp": 180,
+      "attack": 28,
+      "defense": 18,
+      "dungeonId": 6
+    },
+    {
+      "id": 8,
+      "name": "Ice Golem",
+      "hp": 220,
+      "attack": 32,
+      "defense": 24,
+      "dungeonId": 8
+    },
+    {
+      "id": 9,
+      "name": "Necromancer",
+      "hp": 250,
+      "attack": 40,
+      "defense": 18,
+      "dungeonId": 10
+    },
+    {
+      "id": 10,
+      "name": "Ancient Dragon",
+      "hp": 500,
+      "attack": 60,
+      "defense": 40,
+      "dungeonId": 9
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "name": "Iron Sword",
+      "type": "Weapon",
+      "attack": 10,
+      "defense": 0,
+      "value": 120
+    },
+    {
+      "id": 2,
+      "name": "Steel Shield",
+      "type": "Shield",
+      "attack": 0,
+      "defense": 12,
+      "value": 140
+    },
+    {
+      "id": 3,
+      "name": "Hunter Bow",
+      "type": "Weapon",
+      "attack": 14,
+      "defense": 0,
+      "value": 180
+    },
+    {
+      "id": 4,
+      "name": "Magic Staff",
+      "type": "Weapon",
+      "attack": 18,
+      "defense": 0,
+      "value": 220
+    },
+    {
+      "id": 5,
+      "name": "Leather Armor",
+      "type": "Armor",
+      "attack": 0,
+      "defense": 8,
+      "value": 100
+    },
+    {
+      "id": 6,
+      "name": "Iron Helmet",
+      "type": "Armor",
+      "attack": 0,
+      "defense": 5,
+      "value": 90
+    },
+    {
+      "id": 7,
+      "name": "Healing Potion",
+      "type": "Consumable",
+      "attack": 0,
+      "defense": 0,
+      "value": 60
+    },
+    {
+      "id": 8,
+      "name": "Mana Potion",
+      "type": "Consumable",
+      "attack": 0,
+      "defense": 0,
+      "value": 70
+    },
+    {
+      "id": 9,
+      "name": "Golden Ring",
+      "type": "Accessory",
+      "attack": 2,
+      "defense": 2,
+      "value": 250
+    },
+    {
+      "id": 10,
+      "name": "Crystal Wand",
+      "type": "Weapon",
+      "attack": 24,
+      "defense": 0,
+      "value": 350
+    }
+  ],
+  "inventory": [
+    {
+      "id": 1,
+      "characterId": 1,
+      "itemId": 1,
+      "quantity": 1
+    },
+    {
+      "id": 2,
+      "characterId": 1,
+      "itemId": 2,
+      "quantity": 1
+    },
+    {
+      "id": 3,
+      "characterId": 2,
+      "itemId": 4,
+      "quantity": 1
+    },
+    {
+      "id": 4,
+      "characterId": 2,
+      "itemId": 8,
+      "quantity": 5
+    },
+    {
+      "id": 5,
+      "characterId": 3,
+      "itemId": 3,
+      "quantity": 1
+    },
+    {
+      "id": 6,
+      "characterId": 4,
+      "itemId": 5,
+      "quantity": 1
+    },
+    {
+      "id": 7,
+      "characterId": 5,
+      "itemId": 7,
+      "quantity": 4
+    },
+    {
+      "id": 8,
+      "characterId": 7,
+      "itemId": 10,
+      "quantity": 1
+    },
+    {
+      "id": 9,
+      "characterId": 8,
+      "itemId": 6,
+      "quantity": 1
+    },
+    {
+      "id": 10,
+      "characterId": 10,
+      "itemId": 9,
+      "quantity": 1
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "title": "Blessing of Light",
+      "description": "The party received a divine blessing.",
+      "type": "Positive",
+      "effect": {
+        "hp": 30,
+        "mana": 20,
+        "gold": 0,
+        "xp": 0
+      }
+    },
+    {
+      "id": 2,
+      "title": "Ambush",
+      "description": "Bandits ambushed the party on the road.",
+      "type": "Negative",
+      "effect": {
+        "hp": -40,
+        "mana": 0,
+        "gold": -50,
+        "xp": 0
+      }
+    },
+    {
+      "id": 3,
+      "title": "Hidden Treasure",
+      "description": "A hidden chest was discovered.",
+      "type": "Positive",
+      "effect": {
+        "hp": 0,
+        "mana": 0,
+        "gold": 200,
+        "xp": 50
+      }
+    },
+    {
+      "id": 4,
+      "title": "Magic Fountain",
+      "description": "The party found a magical fountain.",
+      "type": "Positive",
+      "effect": {
+        "hp": 20,
+        "mana": 50,
+        "gold": 0,
+        "xp": 0
+      }
+    },
+    {
+      "id": 5,
+      "title": "Poison Trap",
+      "description": "A hidden poison trap injured the party.",
+      "type": "Negative",
+      "effect": {
+        "hp": -30,
+        "mana": -20,
+        "gold": 0,
+        "xp": 0
+      }
+    },
+    {
+      "id": 6,
+      "title": "Wise Hermit",
+      "description": "A hermit shared ancient knowledge.",
+      "type": "Positive",
+      "effect": {
+        "hp": 0,
+        "mana": 10,
+        "gold": 0,
+        "xp": 120
+      }
+    },
+    {
+      "id": 7,
+      "title": "Broken Equipment",
+      "description": "Some equipment broke during the journey.",
+      "type": "Negative",
+      "effect": {
+        "hp": 0,
+        "mana": 0,
+        "gold": -80,
+        "xp": 0
+      }
+    },
+    {
+      "id": 8,
+      "title": "Festival",
+      "description": "The nearby village rewarded the heroes.",
+      "type": "Positive",
+      "effect": {
+        "hp": 10,
+        "mana": 10,
+        "gold": 120,
+        "xp": 40
+      }
+    },
+    {
+      "id": 9,
+      "title": "Cursed Shrine",
+      "description": "A dark curse weakened the party.",
+      "type": "Negative",
+      "effect": {
+        "hp": -25,
+        "mana": -30,
+        "gold": 0,
+        "xp": 0
+      }
+    },
+    {
+      "id": 10,
+      "title": "Quiet Campfire",
+      "description": "The party rested peacefully during the night.",
+      "type": "Neutral",
+      "effect": {
+        "hp": 15,
+        "mana": 15,
+        "gold": 0,
+        "xp": 10
+      }
+    }
+  ],
+  "quests": [
+    {
+      "id": 1,
+      "name": "Clear the Goblin Cave",
+      "description": "Defeat the goblins that are attacking nearby travellers.",
+      "requiredLevel": 1,
+      "dungeonId": 1,
+      "rewardItemId": 1,
+      "rewardGold": 80,
+      "rewardXp": 60,
+      "completed": false
+    },
+    {
+      "id": 2,
+      "name": "Restless Dead",
+      "description": "Enter the Skeleton Crypt and stop the undead from rising.",
+      "requiredLevel": 2,
+      "dungeonId": 2,
+      "rewardItemId": 6,
+      "rewardGold": 100,
+      "rewardXp": 90,
+      "completed": false
+    },
+    {
+      "id": 3,
+      "name": "Web of Terror",
+      "description": "Destroy the giant spiders nesting beneath the old village.",
+      "requiredLevel": 2,
+      "dungeonId": 3,
+      "rewardItemId": 7,
+      "rewardGold": 120,
+      "rewardXp": 110,
+      "completed": false
+    },
+    {
+      "id": 4,
+      "name": "Whispers in the Forest",
+      "description": "Investigate the strange voices coming from the Haunted Forest.",
+      "requiredLevel": 3,
+      "dungeonId": 4,
+      "rewardItemId": 9,
+      "rewardGold": 160,
+      "rewardXp": 150,
+      "completed": false
+    },
+    {
+      "id": 5,
+      "name": "Secrets of the Ancient Temple",
+      "description": "Recover the lost relic hidden inside the Ancient Temple.",
+      "requiredLevel": 4,
+      "dungeonId": 5,
+      "rewardItemId": 4,
+      "rewardGold": 220,
+      "rewardXp": 200,
+      "completed": false
+    },
+    {
+      "id": 6,
+      "name": "Break the Orc Siege",
+      "description": "Defeat the orc warriors before they attack the kingdom.",
+      "requiredLevel": 4,
+      "dungeonId": 6,
+      "rewardItemId": 2,
+      "rewardGold": 260,
+      "rewardXp": 240,
+      "completed": false
+    },
+    {
+      "id": 7,
+      "name": "The Forgotten Mine",
+      "description": "Search the abandoned mine and recover its valuable resources.",
+      "requiredLevel": 5,
+      "dungeonId": 7,
+      "rewardItemId": 3,
+      "rewardGold": 320,
+      "rewardXp": 300,
+      "completed": false
+    },
+    {
+      "id": 8,
+      "name": "Heart of Ice",
+      "description": "Defeat the Ice Golem guarding the deepest chamber of the cavern.",
+      "requiredLevel": 6,
+      "dungeonId": 8,
+      "rewardItemId": 10,
+      "rewardGold": 400,
+      "rewardXp": 380,
+      "completed": false
+    },
+    {
+      "id": 9,
+      "name": "The Dragon Awakens",
+      "description": "Climb Dragon Peak and defeat the Ancient Dragon.",
+      "requiredLevel": 7,
+      "dungeonId": 9,
+      "rewardItemId": 9,
+      "rewardGold": 700,
+      "rewardXp": 650,
+      "completed": false
+    },
+    {
+      "id": 10,
+      "name": "Fall of the Demon Lord",
+      "description": "Enter the Demon Fortress and destroy the source of the corruption.",
+      "requiredLevel": 8,
+      "dungeonId": 10,
+      "rewardItemId": 10,
+      "rewardGold": 1000,
+      "rewardXp": 1000,
+      "completed": false
+    }
+  ],
+  "skills": [
+    {
+      "id": 1,
+      "characterId": 1,
+      "name": "Power Strike",
+      "type": "Physical",
+      "power": 40,
+      "manaCost": 0,
+      "requiredLevel": 3
+    },
+    {
+      "id": 2,
+      "characterId": 2,
+      "name": "Fireball",
+      "type": "Magic",
+      "power": 55,
+      "manaCost": 25,
+      "requiredLevel": 3
+    },
+    {
+      "id": 3,
+      "characterId": 3,
+      "name": "Backstab",
+      "type": "Physical",
+      "power": 45,
+      "manaCost": 10,
+      "requiredLevel": 3
+    },
+    {
+      "id": 4,
+      "characterId": 4,
+      "name": "Holy Shield",
+      "type": "Defense",
+      "power": 35,
+      "manaCost": 20,
+      "requiredLevel": 4
+    },
+    {
+      "id": 5,
+      "characterId": 5,
+      "name": "Greater Heal",
+      "type": "Healing",
+      "power": 50,
+      "manaCost": 30,
+      "requiredLevel": 3
+    },
+    {
+      "id": 6,
+      "characterId": 6,
+      "name": "Piercing Arrow",
+      "type": "Physical",
+      "power": 42,
+      "manaCost": 12,
+      "requiredLevel": 4
+    },
+    {
+      "id": 7,
+      "characterId": 7,
+      "name": "Raise Skeleton",
+      "type": "Magic",
+      "power": 60,
+      "manaCost": 35,
+      "requiredLevel": 5
+    },
+    {
+      "id": 8,
+      "characterId": 8,
+      "name": "Rage",
+      "type": "Buff",
+      "power": 50,
+      "manaCost": 0,
+      "requiredLevel": 4
+    },
+    {
+      "id": 9,
+      "characterId": 9,
+      "name": "Nature's Grasp",
+      "type": "Magic",
+      "power": 38,
+      "manaCost": 22,
+      "requiredLevel": 4
+    },
+    {
+      "id": 10,
+      "characterId": 10,
+      "name": "Fist of Balance",
+      "type": "Physical",
+      "power": 36,
+      "manaCost": 15,
+      "requiredLevel": 4
+    }
+  ],
+  "bosses": [
+    {
+      "id": 1,
+      "name": "Goblin King",
+      "hp": 180,
+      "attack": 22,
+      "defense": 12,
+      "dungeonId": 1,
+      "rewardItemId": 1
+    },
+    {
+      "id": 2,
+      "name": "Crypt Warden",
+      "hp": 240,
+      "attack": 28,
+      "defense": 18,
+      "dungeonId": 2,
+      "rewardItemId": 6
+    },
+    {
+      "id": 3,
+      "name": "Broodmother",
+      "hp": 280,
+      "attack": 32,
+      "defense": 16,
+      "dungeonId": 3,
+      "rewardItemId": 7
+    },
+    {
+      "id": 4,
+      "name": "The Hollow Treant",
+      "hp": 350,
+      "attack": 36,
+      "defense": 24,
+      "dungeonId": 4,
+      "rewardItemId": 9
+    },
+    {
+      "id": 5,
+      "name": "Temple Guardian",
+      "hp": 420,
+      "attack": 42,
+      "defense": 30,
+      "dungeonId": 5,
+      "rewardItemId": 4
+    },
+    {
+      "id": 6,
+      "name": "Orc Warlord",
+      "hp": 500,
+      "attack": 48,
+      "defense": 32,
+      "dungeonId": 6,
+      "rewardItemId": 2
+    },
+    {
+      "id": 7,
+      "name": "Mine Devourer",
+      "hp": 580,
+      "attack": 52,
+      "defense": 36,
+      "dungeonId": 7,
+      "rewardItemId": 3
+    },
+    {
+      "id": 8,
+      "name": "Frost Colossus",
+      "hp": 700,
+      "attack": 58,
+      "defense": 42,
+      "dungeonId": 8,
+      "rewardItemId": 10
+    },
+    {
+      "id": 9,
+      "name": "Ancient Dragon",
+      "hp": 1000,
+      "attack": 75,
+      "defense": 55,
+      "dungeonId": 9,
+      "rewardItemId": 9
+    },
+    {
+      "id": 10,
+      "name": "Demon Lord Malakar",
+      "hp": 1400,
+      "attack": 90,
+      "defense": 65,
+      "dungeonId": 10,
+      "rewardItemId": 10
+    }
+  ],
+  "shop": [
+    {
+      "id": 1,
+      "itemId": 1,
+      "price": 150,
+      "stock": 3
+    },
+    {
+      "id": 2,
+      "itemId": 2,
+      "price": 175,
+      "stock": 2
+    },
+    {
+      "id": 3,
+      "itemId": 3,
+      "price": 220,
+      "stock": 2
+    },
+    {
+      "id": 4,
+      "itemId": 4,
+      "price": 270,
+      "stock": 1
+    },
+    {
+      "id": 5,
+      "itemId": 5,
+      "price": 130,
+      "stock": 4
+    },
+    {
+      "id": 6,
+      "itemId": 6,
+      "price": 115,
+      "stock": 4
+    },
+    {
+      "id": 7,
+      "itemId": 7,
+      "price": 75,
+      "stock": 10
+    },
+    {
+      "id": 8,
+      "itemId": 8,
+      "price": 85,
+      "stock": 8
+    },
+    {
+      "id": 9,
+      "itemId": 9,
+      "price": 325,
+      "stock": 1
+    },
+    {
+      "id": 10,
+      "itemId": 10,
+      "price": 450,
+      "stock": 1
+    }
+  ],
+  "achievements": [
+    {
+      "id": 1,
+      "name": "First Blood",
+      "description": "Defeat the first enemy.",
+      "unlocked": false
+    },
+    {
+      "id": 2,
+      "name": "Treasure Hunter",
+      "description": "Find a hidden treasure event.",
+      "unlocked": false
+    },
+    {
+      "id": 3,
+      "name": "Dungeon Explorer",
+      "description": "Complete three different dungeons.",
+      "unlocked": false
+    },
+    {
+      "id": 4,
+      "name": "Dragon Slayer",
+      "description": "Defeat the Ancient Dragon.",
+      "unlocked": false
+    },
+    {
+      "id": 5,
+      "name": "Demon's Bane",
+      "description": "Defeat Demon Lord Malakar.",
+      "unlocked": false
+    },
+    {
+      "id": 6,
+      "name": "Collector",
+      "description": "Own all ten item types.",
+      "unlocked": false
+    },
+    {
+      "id": 7,
+      "name": "Rich Adventurer",
+      "description": "Own at least 2000 gold.",
+      "unlocked": false
+    },
+    {
+      "id": 8,
+      "name": "Quest Master",
+      "description": "Complete all quests.",
+      "unlocked": false
+    },
+    {
+      "id": 9,
+      "name": "Skillful",
+      "description": "Use five different skills.",
+      "unlocked": false
+    },
+    {
+      "id": 10,
+      "name": "Unbreakable Party",
+      "description": "Finish a dungeon without any character reaching zero HP.",
+      "unlocked": false
+    }
+  ],
+  "guilds": [
+    {
+      "id": 1,
+      "name": "Silver Blades",
+      "leaderCharacterId": 1,
+      "memberCharacterIds": [1, 4, 5],
+      "reputation": 320
+    },
+    {
+      "id": 2,
+      "name": "Arcane Circle",
+      "leaderCharacterId": 2,
+      "memberCharacterIds": [2, 7, 9],
+      "reputation": 280
+    },
+    {
+      "id": 3,
+      "name": "Shadow Pact",
+      "leaderCharacterId": 3,
+      "memberCharacterIds": [3],
+      "reputation": 190
+    },
+    {
+      "id": 4,
+      "name": "Wild Hunt",
+      "leaderCharacterId": 6,
+      "memberCharacterIds": [6],
+      "reputation": 210
+    },
+    {
+      "id": 5,
+      "name": "Iron Brotherhood",
+      "leaderCharacterId": 8,
+      "memberCharacterIds": [8, 10],
+      "reputation": 250
+    }
+  ],
+  "settings": {
+    "gameTitle": "RPG Dungeon Manager",
+    "difficulty": "Normal",
+    "currentDungeonId": 1,
+    "goldMultiplier": 1.0,
+    "xpMultiplier": 1.0,
+    "randomEventsEnabled": true,
+    "version": "2.0-draft",
+    "maximumLevel": 20,
+    "enemyScalingEnabled": true
+  }
+}

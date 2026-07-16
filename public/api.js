@@ -38,6 +38,16 @@ function getDungeonById(dungeonId) {
   return fetchJson(`/api/dungeons/${dungeonId}`);
 }
 
+function getDungeonEnemies(dungeonId) {
+  return fetchJson(`/api/dungeons/${dungeonId}/enemies`);
+}
+// ==========================
+// Enemies
+// ==========================
+
+function getEnemies() {
+  return fetchJson("/api/enemies");
+}
 // ==========================
 // Quests
 // ==========================

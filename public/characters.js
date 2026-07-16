@@ -53,13 +53,19 @@ function renderCharacters(characters) {
 // ==========================
 
 function createCharacterCard(character) {
+  const currentHp = character.hp;
+  const maxHp = character.hp;
+  const currentMp = character.mana;
+  const maxMp = character.mana;
+  const currentXp = character.xp;
+  const maxXp = character.xp;
   return `
     <article class="card character-card">
       <h3>${character.name}</h3>
 
       <p>Class: ${character.class}</p>
       <p>Level: ${character.level}</p>
-      <p>HP: ${character.hp}</p>
+      <p>HP: ${currentHp}</p>
       <p>Mana: ${character.mana}</p>
       <p>Gold: ${character.gold}</p>
 
@@ -78,20 +84,83 @@ function createCharacterCard(character) {
 // Render modal
 // ==========================
 
+function getEquipment(character) {
+  const defaultEquipment = {
+    weapon: null,
+    helmet: null,
+    armor: null,
+    boots: null,
+    accessory1: null,
+    accessory2: null,
+  };
+
+  return {
+    ...defaultEquipment,
+    ...character.equipment,
+  };
+}
+
+function renderEquipmentSlots(equipment = {}, inventory = []) {
+  const slots = [
+    "weapon",
+    "helmet",
+    "armor",
+    "boots",
+    "accessory1",
+    "accessory2",
+  ];
+
+  return `
+    <div class="equipment-grid">
+      ${slots
+        .map((slot) => {
+          const equippedItemId = equipment[slot];
+          const item = inventory.find((item) => item.id === equippedItemId);
+
+          return `
+            <article class="equipment-slot">
+              <h4>${slot}</h4>
+              <p>${item ? item.name : "Empty slot"}</p>
+            </article>
+          `;
+        })
+        .join("")}
+    </div>
+  `;
+}
+
 function renderCharacterDetails(character, inventory) {
+  const currentHp = character.hp;
+  const maxHp = character.hp;
+  const currentMp = character.mana;
+  const maxMp = character.mana;
+  const currentXp = character.xp;
+  const maxXp = character.xp;
+  const equipment = getEquipment(character);
+
   characterDetailsContainer.innerHTML = `
     <h2>${character.name}</h2>
 
     <p>Class: ${character.class}</p>
     <p>Level: ${character.level}</p>
-    <p>HP: ${character.hp}</p>
+    <p>Xp: ${character.xp}</p>
+    <progress id="xp-bar" value=${currentXp} max=${maxXp}></progress>
+
+    <h3>Basic Stats</h3>
+    <p>HP: ${currentHp}</p>
+    <progress id="health-bar" value=${currentHp} max=${maxHp}></progress>
     <p>Mana: ${character.mana}</p>
+    <progress id="mana-bar" value=${currentMp} max=${maxMp}></progress>
+
+    <h3>Combat Stats</h3>
     <p>Attack: ${character.attack}</p>
     <p>Defense: ${character.defense}</p>
-    <p>Gold: ${character.gold}</p>
+
+    <h3>Equipment</h3>
+    ${renderEquipmentSlots(equipment, inventory)}
 
     <h3>Inventory</h3>
-
+    <p>Gold: ${character.gold}</p>
     <div class="inventory-list">
       ${renderCharacterInventory(inventory)}
     </div>

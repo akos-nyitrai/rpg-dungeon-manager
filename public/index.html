@@ -2,9 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>RPG Dungeon Manager</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
     <link rel="stylesheet" href="style.css" />
 
@@ -16,6 +26,7 @@
     <script src="inventory.js" defer></script>
     <script src="characters.js" defer></script>
     <script src="dungeons.js" defer></script>
+    <script src="combat.js" defer></script>
     <script src="quests.js" defer></script>
     <script src="shop.js" defer></script>
     <script src="buy.js" defer></script>
@@ -31,11 +42,6 @@
   </head>
 
   <body>
-    <video class="background-video" autoplay muted loop playsinline>
-      <source src="/assets/video/dungeon_rpg_web.mp4" type="video/mp4" />
-    </video>
-
-    <div class="background-overlay"></div>
     <div class="app-layout">
       <!-- ==========================
            Sidebar 
@@ -130,24 +136,23 @@
         <!-- Dashboard -->
 
         <section id="dashboard-section" class="page-section active-section">
-          <header class="section-header">
-            <div>
-              <p class="section-label">World overview</p>
+          <video class="dashboard-video" autoplay muted loop playsinline>
+            <source src="/videos/dungeon_rpg_web.mp4" type="video/mp4" />
+          </video>
 
-              <h2>Dashboard</h2>
+          <div class="dashboard-video-overlay"></div>
 
-              <p class="section-description">
-                Track your heroes, quests and current world status.
-              </p>
-            </div>
-          </header>
-
-          <div id="dashboard"></div>
+          <div class="page-content">
+            <div id="dashboard"></div>
+          </div>
         </section>
 
         <!-- Characters -->
 
-        <section id="characters-section" class="page-section hidden-section">
+        <section
+          id="characters-section"
+          class="page-section image-background hidden-section"
+        >
           <header class="section-header">
             <div>
               <p class="section-label">Heroes</p>
@@ -165,11 +170,13 @@
 
         <!-- Dungeons -->
 
-        <section id="dungeons-section" class="page-section hidden-section">
+        <section
+          id="dungeons-section"
+          class="page-section image-background hidden-section"
+        >
           <header class="section-header">
             <div>
               <p class="section-label">Dangerous places</p>
-
               <h2>Dungeons</h2>
 
               <p class="section-description">
@@ -177,13 +184,23 @@
               </p>
             </div>
           </header>
+          <div class="combat-controls control-panel">
+            <label for="combat-character-select">Character</label>
 
+            <select id="combat-character-select">
+              <option value="">Select a character</option>
+            </select>
+          </div>
+          <div id="combat-panel" class="combat-panel hidden"></div>
           <div id="dungeons"></div>
         </section>
 
         <!-- Quests -->
 
-        <section id="quests-section" class="page-section hidden-section">
+        <section
+          id="quests-section"
+          class="page-section image-background hidden-section"
+        >
           <header class="section-header">
             <div>
               <p class="section-label">Adventures</p>
@@ -211,7 +228,10 @@
 
         <!-- Shop -->
 
-        <section id="shop-section" class="page-section hidden-section">
+        <section
+          id="shop-section"
+          class="page-section image-background hidden-section"
+        >
           <header class="section-header">
             <div>
               <p class="section-label">Equipment and supplies</p>
@@ -239,7 +259,10 @@
 
         <!-- Events -->
 
-        <section id="events-section" class="page-section hidden-section">
+        <section
+          id="events-section"
+          class="page-section image-background hidden-section"
+        >
           <header class="section-header">
             <div>
               <p class="section-label">Unexpected encounters</p>

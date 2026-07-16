@@ -7,10 +7,16 @@ const dashBoardContainer = document.querySelector("#dashboard");
 async function loadDashBoard() {
   try {
     const characters = await getCharacters();
+    const dungeons = await getDungeons();
     const quests = await getQuests();
     const shop = await getShop();
 
-    const dashBoardData = calculateDashBoardData(characters, quests, shop);
+    const dashBoardData = calculateDashBoardData(
+      characters,
+      dungeons,
+      quests,
+      shop,
+    );
 
     renderDashBoard(dashBoardData);
   } catch (error) {
@@ -22,7 +28,7 @@ async function loadDashBoard() {
 // Calculate dashboard data
 // ==========================
 
-function calculateDashBoardData(characters, quests, shop) {
+function calculateDashBoardData(characters, dungeons, quests, shop) {
   const characterCount = characters.length;
 
   const totalGold = characters.reduce(
@@ -47,17 +53,6 @@ function calculateDashBoardData(characters, quests, shop) {
     0,
   );
 
-  const featuredCharacter =
-    characters.length > 0
-      ? characters.reduce((strongestCharacter, currentCharacter) => {
-          if (currentCharacter.level > strongestCharacter.level) {
-            return currentCharacter;
-          }
-
-          return strongestCharacter;
-        })
-      : null;
-
   return {
     characterCount,
     totalGold,
@@ -65,23 +60,162 @@ function calculateDashBoardData(characters, quests, shop) {
     completedQuests,
     activeQuests,
     totalShopStock,
-    featuredCharacter,
+    characters,
+    dungeons,
+    quests,
   };
 }
 
 // ==========================
-// Calculate quest progress
+// Render character previews
 // ==========================
 
-function calculateQuestProgress(dashBoardData) {
-  const totalQuests =
-    dashBoardData.completedQuests + dashBoardData.activeQuests;
-
-  if (totalQuests === 0) {
-    return 0;
+function renderDashboardCharacters(characters) {
+  if (characters.length === 0) {
+    return `
+      <p class="dashboard-empty-message">
+        No characters available.
+      </p>
+    `;
   }
 
-  return Math.round((dashBoardData.completedQuests / totalQuests) * 100);
+  return characters
+    .slice(0, 4)
+    .map((character) => {
+      const maximumHp = character.maxHp || character.hp || 1;
+
+      const maximumMana = character.maxMana || character.mana || 1;
+
+      const hpPercentage = Math.round((character.hp / maximumHp) * 100);
+
+      const manaPercentage = Math.round((character.mana / maximumMana) * 100);
+
+      return `
+        <article class="dashboard-character-preview">
+          <div class="dashboard-preview-icon">
+            🧙
+          </div>
+
+          <div class="dashboard-character-main">
+            <div class="dashboard-preview-title">
+              <div>
+                <strong>${character.name}</strong>
+                <span>${character.class}</span>
+              </div>
+
+              <span>Level ${character.level}</span>
+            </div>
+
+            <div class="dashboard-mini-stat">
+              <div class="dashboard-mini-bar hp-mini-bar">
+                <div style="width: ${hpPercentage}%"></div>
+              </div>
+
+              <span>
+                ${character.hp} / ${maximumHp}
+              </span>
+            </div>
+
+            <div class="dashboard-mini-stat">
+              <div class="dashboard-mini-bar mana-mini-bar">
+                <div style="width: ${manaPercentage}%"></div>
+              </div>
+
+              <span>
+                ${character.mana} / ${maximumMana}
+              </span>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+// ==========================
+// Render dungeon previews
+// ==========================
+
+function renderDashboardDungeons(dungeons) {
+  if (dungeons.length === 0) {
+    return `
+      <p class="dashboard-empty-message">
+        No dungeons available.
+      </p>
+    `;
+  }
+
+  return dungeons
+    .slice(0, 3)
+    .map((dungeon) => {
+      const requiredLevel = dungeon.requiredLevel || dungeon.minimumLevel || 1;
+
+      const dungeonImage =
+        dungeon.image || "/images/dungeons/default-dungeon.jpg";
+
+      return `
+        <article class="dashboard-dungeon-preview">
+          <img
+            src="${dungeonImage}"
+            alt="${dungeon.name}"
+            class="dashboard-dungeon-image"
+          />
+
+          <div class="dashboard-dungeon-main">
+            <strong>${dungeon.name}</strong>
+
+            <span class="dashboard-difficulty">
+              ${dungeon.difficulty}
+            </span>
+          </div>
+
+          <span class="dashboard-required-level">
+            Level ${requiredLevel}+
+          </span>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+// ==========================
+// Render quest previews
+// ==========================
+
+function renderDashboardQuests(quests) {
+  const activeQuests = quests.filter((quest) => !quest.completed);
+
+  if (activeQuests.length === 0) {
+    return `
+      <p class="dashboard-empty-message">
+        No active quests.
+      </p>
+    `;
+  }
+
+  return activeQuests
+    .slice(0, 3)
+    .map(
+      (quest) => `
+        <article class="dashboard-quest-preview">
+          <div class="dashboard-preview-icon">
+            📜
+          </div>
+
+          <div class="dashboard-quest-content">
+            <strong>${quest.name}</strong>
+
+            <p>${quest.description}</p>
+
+            <div class="dashboard-preview-rewards">
+              <span>💰 ${quest.rewardGold}</span>
+              <span>XP ${quest.rewardXp}</span>
+            </div>
+          </div>
+        </article>
+      `,
+    )
+    .join("");
 }
 
 // ==========================
@@ -89,184 +223,140 @@ function calculateQuestProgress(dashBoardData) {
 // ==========================
 
 function renderDashBoard(dashBoardData) {
-  const questProgress = calculateQuestProgress(dashBoardData);
-  const featuredCharacter = dashBoardData.featuredCharacter;
-
   dashBoardContainer.innerHTML = `
-    <div class="dashboard-grid">
-      <article class="dashboard-card">
-        <div class="dashboard-card-icon">🧙</div>
+    <header class="dashboard-hero">
+      <div class="dashboard-hero-content">
+        <p class="dashboard-hero-label">
+          World Overview
+        </p>
 
-        <div class="dashboard-card-content">
-          <p class="dashboard-card-label">Heroes</p>
-          <h3>${dashBoardData.characterCount}</h3>
-          <span>Total characters</span>
-        </div>
+        <h1>Welcome back, Commander</h1>
+
+        <p class="dashboard-hero-description">
+          Your heroes await new adventures.
+          Dangerous dungeons, forgotten ruins and legendary
+          treasures lie ahead.
+        </p>
+      </div>
+    </header>
+
+    <div class="dashboard-top-stats">
+      <article class="dashboard-top-stat">
+        <span>🪙 Gold</span>
+        <strong>${dashBoardData.totalGold}</strong>
       </article>
 
-      <article class="dashboard-card">
-        <div class="dashboard-card-icon">💰</div>
-
-        <div class="dashboard-card-content">
-          <p class="dashboard-card-label">Treasury</p>
-          <h3>${dashBoardData.totalGold}</h3>
-          <span>Total character gold</span>
-        </div>
+      <article class="dashboard-top-stat">
+        <span>⭐ Average Level</span>
+        <strong>${dashBoardData.averageLevel}</strong>
       </article>
 
-      <article class="dashboard-card">
-        <div class="dashboard-card-icon">⭐</div>
-
-        <div class="dashboard-card-content">
-          <p class="dashboard-card-label">Power Level</p>
-          <h3>${dashBoardData.averageLevel}</h3>
-          <span>Average hero level</span>
-        </div>
+      <article class="dashboard-top-stat">
+        <span>🧙 Heroes</span>
+        <strong>${dashBoardData.characterCount}</strong>
       </article>
 
-      <article class="dashboard-card">
-        <div class="dashboard-card-icon">📜</div>
-
-        <div class="dashboard-card-content">
-          <p class="dashboard-card-label">Active Quests</p>
-          <h3>${dashBoardData.activeQuests}</h3>
-          <span>Adventures awaiting completion</span>
-        </div>
-      </article>
-
-      <article class="dashboard-card">
-        <div class="dashboard-card-icon">🏆</div>
-
-        <div class="dashboard-card-content">
-          <p class="dashboard-card-label">Completed Quests</p>
-          <h3>${dashBoardData.completedQuests}</h3>
-          <span>Victories achieved</span>
-        </div>
-      </article>
-
-      <article class="dashboard-card">
-        <div class="dashboard-card-icon">🎒</div>
-
-        <div class="dashboard-card-content">
-          <p class="dashboard-card-label">Shop Stock</p>
-          <h3>${dashBoardData.totalShopStock}</h3>
-          <span>Items currently available</span>
-        </div>
+      <article class="dashboard-top-stat">
+        <span>📜 Active Quests</span>
+        <strong>${dashBoardData.activeQuests}</strong>
       </article>
     </div>
 
-    <div class="dashboard-panels">
-      <article class="dashboard-panel">
-        <div class="dashboard-panel-header">
+    <div class="dashboard-overview-grid">
+      <article class="dashboard-overview-panel">
+        <div class="dashboard-overview-header">
           <div>
-            <p class="dashboard-card-label">World Progress</p>
-            <h3>Quest Completion</h3>
+            <span>🧙</span>
+            <h3>Your Adventurers</h3>
           </div>
-
-          <span>
-            ${dashBoardData.completedQuests} /
-            ${dashBoardData.completedQuests + dashBoardData.activeQuests}
-          </span>
         </div>
 
-        <div class="dashboard-progress">
-          <div
-            class="dashboard-progress-value"
-            style="width: ${questProgress}%"
-          ></div>
+        <div class="dashboard-preview-list">
+          ${renderDashboardCharacters(dashBoardData.characters)}
         </div>
 
-        <p>
-          ${questProgress}% of all available quests have been completed.
-        </p>
+        <button
+          type="button"
+          class="dashboard-panel-button dashboard-navigation-button"
+          data-dashboard-section="characters-section"
+        >
+          View all characters
+        </button>
       </article>
 
-      ${createFeaturedCharacterPanel(featuredCharacter)}
-
-      <article class="dashboard-panel">
-        <div class="dashboard-panel-header">
+      <article class="dashboard-overview-panel">
+        <div class="dashboard-overview-header">
           <div>
-            <p class="dashboard-card-label">Current Status</p>
-            <h3>Adventure Summary</h3>
+            <span>🏰</span>
+            <h3>Available Dungeons</h3>
           </div>
         </div>
 
-        <div class="dashboard-summary-list">
-          <div>
-            <span>Available heroes</span>
-            <strong>${dashBoardData.characterCount}</strong>
-          </div>
+        <div class="dashboard-preview-list">
+          ${renderDashboardDungeons(dashBoardData.dungeons)}
+        </div>
 
-          <div>
-            <span>Open adventures</span>
-            <strong>${dashBoardData.activeQuests}</strong>
-          </div>
+        <button
+          type="button"
+          class="dashboard-panel-button dashboard-navigation-button"
+          data-dashboard-section="dungeons-section"
+        >
+          View all dungeons
+        </button>
+      </article>
 
+      <article class="dashboard-overview-panel">
+        <div class="dashboard-overview-header">
           <div>
-            <span>Market supply</span>
-            <strong>${dashBoardData.totalShopStock}</strong>
+            <span>📜</span>
+            <h3>Active Quests</h3>
           </div>
         </div>
+
+        <div class="dashboard-preview-list">
+          ${renderDashboardQuests(dashBoardData.quests)}
+        </div>
+
+        <button
+          type="button"
+          class="dashboard-panel-button dashboard-navigation-button"
+          data-dashboard-section="quests-section"
+        >
+          View all quests
+        </button>
       </article>
     </div>
   `;
+
+  addDashboardNavigationEvents();
 }
 
 // ==========================
-// Featured character panel
+// Dashboard navigation
 // ==========================
 
-function createFeaturedCharacterPanel(featuredCharacter) {
-  if (!featuredCharacter) {
-    return `
-      <article class="dashboard-panel featured-character-panel">
-        <p class="dashboard-card-label">Featured Hero</p>
-        <h3>No characters available</h3>
-      </article>
-    `;
+function addDashboardNavigationEvents() {
+  const dashboardNavigationButtons = document.querySelectorAll(
+    ".dashboard-navigation-button",
+  );
+
+  for (const button of dashboardNavigationButtons) {
+    button.addEventListener("click", () => {
+      const sectionId = button.dataset.dashboardSection;
+
+      if (!sectionId) {
+        return;
+      }
+
+      showSection(sectionId);
+
+      const navigationButton = document.querySelector(
+        `.navigation-button[data-section="${sectionId}"]`,
+      );
+
+      if (navigationButton) {
+        updateNavigationButtons(navigationButton);
+      }
+    });
   }
-
-  return `
-    <article class="dashboard-panel featured-character-panel">
-      <div class="dashboard-panel-header">
-        <div>
-          <p class="dashboard-card-label">Featured Hero</p>
-          <h3>${featuredCharacter.name}</h3>
-        </div>
-
-        <span>Level ${featuredCharacter.level}</span>
-      </div>
-
-      <div class="featured-character-details">
-        <div class="featured-character-avatar">🧙</div>
-
-        <div class="featured-character-stats">
-          <p>
-            <span>Class</span>
-            <strong>${featuredCharacter.class}</strong>
-          </p>
-
-          <p>
-            <span>HP</span>
-            <strong>${featuredCharacter.hp}</strong>
-          </p>
-
-          <p>
-            <span>Mana</span>
-            <strong>${featuredCharacter.mana}</strong>
-          </p>
-
-          <p>
-            <span>Gold</span>
-            <strong>${featuredCharacter.gold}</strong>
-          </p>
-
-          <p>
-            <span>XP</span>
-            <strong>${featuredCharacter.xp}</strong>
-          </p>
-        </div>
-      </div>
-    </article>
-  `;
 }

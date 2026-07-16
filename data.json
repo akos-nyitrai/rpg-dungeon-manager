@@ -9,7 +9,8 @@
       "mana": 20,
       "attack": 35,
       "defense": 28,
-      "gold": 250
+      "gold": 250,
+      "xp": 0
     },
     {
       "id": 2,
@@ -20,7 +21,8 @@
       "mana": 180,
       "attack": 42,
       "defense": 10,
-      "gold": 180
+      "gold": 180,
+      "xp": 0
     },
     {
       "id": 3,
@@ -31,7 +33,8 @@
       "mana": 60,
       "attack": 32,
       "defense": 18,
-      "gold": 140
+      "gold": 140,
+      "xp": 0
     },
     {
       "id": 4,
@@ -42,7 +45,8 @@
       "mana": 80,
       "attack": 30,
       "defense": 35,
-      "gold": 320
+      "gold": 320,
+      "xp": 0
     },
     {
       "id": 5,
@@ -53,7 +57,8 @@
       "mana": 170,
       "attack": 18,
       "defense": 16,
-      "gold": 210
+      "gold": 210,
+      "xp": 0
     },
     {
       "id": 6,
@@ -64,7 +69,8 @@
       "mana": 70,
       "attack": 34,
       "defense": 20,
-      "gold": 190
+      "gold": 190,
+      "xp": 0
     },
     {
       "id": 7,
@@ -75,7 +81,8 @@
       "mana": 220,
       "attack": 48,
       "defense": 14,
-      "gold": 400
+      "gold": 400,
+      "xp": 0
     },
     {
       "id": 8,
@@ -86,7 +93,8 @@
       "mana": 10,
       "attack": 46,
       "defense": 18,
-      "gold": 260
+      "gold": 260,
+      "xp": 0
     },
     {
       "id": 9,
@@ -97,7 +105,8 @@
       "mana": 160,
       "attack": 28,
       "defense": 22,
-      "gold": 220
+      "gold": 220,
+      "xp": 0
     },
     {
       "id": 10,
@@ -108,13 +117,16 @@
       "mana": 90,
       "attack": 31,
       "defense": 24,
-      "gold": 230
+      "gold": 230,
+      "xp": 0
     }
   ],
   "dungeons": [
     {
       "id": 1,
       "name": "Goblin Cave",
+      "description": "A dark cave filled with aggressive goblins threatening nearby travelers.",
+      "image": "/assets/dungeons/goblin-cave.png",
       "difficulty": "Easy",
       "requiredLevel": 1,
       "rewardGold": 60,
@@ -123,6 +135,8 @@
     {
       "id": 2,
       "name": "Skeleton Crypt",
+      "description": "An ancient crypt where restless skeletons guard forgotten tombs.",
+      "image": "/assets/dungeons/skeleton-crypt.png",
       "difficulty": "Easy",
       "requiredLevel": 2,
       "rewardGold": 80,
@@ -131,6 +145,8 @@
     {
       "id": 3,
       "name": "Spider Nest",
+      "description": "A web-covered cavern inhabited by giant venomous spiders.",
+      "image": "/assets/dungeons/spider-nest.png",
       "difficulty": "Easy",
       "requiredLevel": 2,
       "rewardGold": 90,
@@ -139,6 +155,8 @@
     {
       "id": 4,
       "name": "Haunted Forest",
+      "description": "A cursed forest filled with strange whispers and dangerous creatures.",
+      "image": "/assets/dungeons/haunted-forest.png",
       "difficulty": "Medium",
       "requiredLevel": 3,
       "rewardGold": 140,
@@ -147,6 +165,8 @@
     {
       "id": 5,
       "name": "Ancient Temple",
+      "description": "A ruined temple hiding forgotten relics and ancient secrets.",
+      "image": "/assets/dungeons/ancient-temple.png",
       "difficulty": "Medium",
       "requiredLevel": 4,
       "rewardGold": 180,
@@ -155,6 +175,8 @@
     {
       "id": 6,
       "name": "Orc Camp",
+      "description": "A fortified camp occupied by powerful orc warriors.",
+      "image": "/assets/dungeons/orc-camp.png",
       "difficulty": "Medium",
       "requiredLevel": 4,
       "rewardGold": 220,
@@ -163,6 +185,8 @@
     {
       "id": 7,
       "name": "Forgotten Mine",
+      "description": "An abandoned mine filled with collapsed tunnels and hidden dangers.",
+      "image": "/assets/dungeons/forgotten-mine.png",
       "difficulty": "Hard",
       "requiredLevel": 5,
       "rewardGold": 260,
@@ -171,6 +195,8 @@
     {
       "id": 8,
       "name": "Ice Cavern",
+      "description": "A frozen cavern guarded by creatures formed from ancient ice.",
+      "image": "/assets/dungeons/ice-cavern.png",
       "difficulty": "Hard",
       "requiredLevel": 6,
       "rewardGold": 320,
@@ -179,6 +205,8 @@
     {
       "id": 9,
       "name": "Dragon Peak",
+      "description": "A towering mountain where an ancient dragon watches over its treasure.",
+      "image": "/assets/dungeons/dragon-peak.png",
       "difficulty": "Extreme",
       "requiredLevel": 7,
       "rewardGold": 500,
@@ -187,6 +215,8 @@
     {
       "id": 10,
       "name": "Demon Fortress",
+      "description": "A corrupted fortress ruled by dark forces and powerful demons.",
+      "image": "/assets/dungeons/demon-fortress.png",
       "difficulty": "Nightmare",
       "requiredLevel": 8,
       "rewardGold": 800,
