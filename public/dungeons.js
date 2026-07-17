@@ -195,7 +195,6 @@ function addDungeonDetailsButtonEvents() {
     button.addEventListener("click", () => {
       const dungeonId = button.dataset.dungeonId;
 
-      loadDungeonDetails(dungeonId);
       addEnterDungeonButtonEvents();
     });
   }

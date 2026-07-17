@@ -41,6 +41,21 @@ function getDungeonById(dungeonId) {
 function getDungeonEnemies(dungeonId) {
   return fetchJson(`/api/dungeons/${dungeonId}/enemies`);
 }
+
+function rewardCombatApi(characterId, dungeonId) {
+  return fetchJson("/api/combat/reward", {
+    method: "POST",
+
+    headers: {
+      "Content-Type": "application/json",
+    },
+
+    body: JSON.stringify({
+      characterId: Number(characterId),
+      dungeonId: Number(dungeonId),
+    }),
+  });
+}
 // ==========================
 // Enemies
 // ==========================

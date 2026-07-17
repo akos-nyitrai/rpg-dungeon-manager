@@ -390,6 +390,40 @@ app.post("/api/shop/buy", (req, res) => {
 });
 
 // ==========================
+// Combat rewards
+// ==========================
+
+app.post("/api/combat/reward", (req, res) => {
+  const characterId = Number(req.body.characterId);
+  const dungeonId = Number(req.body.dungeonId);
+  const selectedCharacter = gameDatabase.characters.find(
+    (character) => character.id === characterId,
+  );
+  const selectedDungeon = gameDatabase.dungeons.find(
+    (dungeon) => dungeon.id === dungeonId,
+  );
+  if (!selectedCharacter) {
+    return res.status(404).json({
+      error: "Character not found.",
+    });
+  }
+  if (!selectedDungeon) {
+    return res.status(404).json({
+      error: "Dungeon not found.",
+    });
+  }
+  selectedCharacter.gold += selectedDungeon.rewardGold;
+  selectedCharacter.xp += selectedDungeon.rewardXp;
+  res.json({
+    message: `${selectedCharacter.name} received rewards from ${selectedDungeon.name}.`,
+    character: selectedCharacter,
+    dungeon: selectedDungeon,
+    rewardGold: selectedDungeon.rewardGold,
+    rewardXp: selectedDungeon.rewardXp,
+  });
+});
+
+// ==========================
 // Reset Server
 // ==========================
 
