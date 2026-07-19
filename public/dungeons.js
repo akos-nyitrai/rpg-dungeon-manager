@@ -190,12 +190,10 @@ function addDungeonDetailsButtonEvents() {
   const dungeonDetailsButtons = document.querySelectorAll(
     ".dungeon-details-button",
   );
-
   for (const button of dungeonDetailsButtons) {
     button.addEventListener("click", () => {
       const dungeonId = button.dataset.dungeonId;
-
-      addEnterDungeonButtonEvents();
+      loadDungeonDetails(dungeonId);
     });
   }
 }

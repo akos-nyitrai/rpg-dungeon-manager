@@ -14,9 +14,20 @@ const questMessage = document.querySelector("#quest-message");
 
 async function loadQuests() {
   try {
-    const quests = await getQuests();
+    const [quests, dungeons] = await Promise.all([getQuests(), getDungeons()]);
 
-    renderQuests(quests);
+    const questsWithLocations = quests.map((quest) => {
+      const selectedDungeon = dungeons.find(
+        (dungeon) => dungeon.id === quest.dungeonId,
+      );
+
+      return {
+        ...quest,
+        locationName: selectedDungeon?.name ?? "Unknown location",
+      };
+    });
+
+    renderQuests(questsWithLocations);
   } catch (error) {
     showError(error.message);
   }
@@ -28,9 +39,21 @@ async function loadQuests() {
 
 async function loadQuestDetails(questId) {
   try {
-    const quest = await getQuestById(questId);
+    const [quest, dungeons] = await Promise.all([
+      getQuestById(questId),
+      getDungeons(),
+    ]);
 
-    renderQuestDetails(quest);
+    const selectedDungeon = dungeons.find(
+      (dungeon) => dungeon.id === quest.dungeonId,
+    );
+
+    const questWithLocation = {
+      ...quest,
+      locationName: selectedDungeon?.name ?? "Unknown location",
+    };
+
+    renderQuestDetails(questWithLocation);
     openQuestModal();
   } catch (error) {
     showError(error.message);
@@ -96,7 +119,9 @@ function createQuestCard(quest) {
       <p class="quest-description">
         ${quest.description}
       </p>
-
+            <p class="quest-location">
+        Location: <strong>${quest.locationName}</strong>
+      </p>
       <p>Required level: ${quest.requiredLevel}</p>
       <p>Gold reward: ${quest.rewardGold}</p>
       <p>XP reward: ${quest.rewardXp}</p>
@@ -133,7 +158,7 @@ function renderQuestDetails(quest) {
     <p>${quest.description}</p>
 
     <p>Required level: ${quest.requiredLevel}</p>
-    <p>Dungeon ID: ${quest.dungeonId}</p>
+    <p>Location: <strong>${quest.locationName}</strong></p>
     <p>Reward item ID: ${quest.rewardItemId}</p>
     <p>Gold reward: ${quest.rewardGold}</p>
     <p>XP reward: ${quest.rewardXp}</p>
