@@ -26,6 +26,7 @@
     <script src="inventory.js" defer></script>
     <script src="characters.js" defer></script>
     <script src="dungeons.js" defer></script>
+    <script src="world-map.js" defer></script>
     <script src="combat.js" defer></script>
     <script src="quests.js" defer></script>
     <script src="shop.js" defer></script>
@@ -83,6 +84,15 @@
           >
             <span class="navigation-icon">🏰</span>
             <span>Dungeons</span>
+          </button>
+
+          <button
+            type="button"
+            class="navigation-button"
+            data-section="world-map-section"
+          >
+            <span class="navigation-icon">🗺️</span>
+            <span>World Map</span>
           </button>
 
           <button
@@ -193,6 +203,27 @@
           </div>
           <div id="combat-panel" class="combat-panel hidden"></div>
           <div id="dungeons"></div>
+        </section>
+
+        <!-- World Map -->
+
+        <section
+          id="world-map-section"
+          class="page-section image-background hidden-section"
+        >
+          <header class="section-header">
+            <div>
+              <p class="section-label">Explore the realm</p>
+
+              <h2>World Map</h2>
+
+              <p class="section-description">
+                Discover regions, dungeons and available adventures.
+              </p>
+            </div>
+          </header>
+
+          <div id="world-map"></div>
         </section>
 
         <!-- Quests -->

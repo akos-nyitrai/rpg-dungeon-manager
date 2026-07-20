@@ -130,7 +130,11 @@
       "difficulty": "Easy",
       "requiredLevel": 1,
       "rewardGold": 60,
-      "rewardXp": 40
+      "rewardXp": 40,
+      "mapPosition": {
+        "top": 62,
+        "left": 14
+      }
     },
     {
       "id": 2,
@@ -140,7 +144,11 @@
       "difficulty": "Easy",
       "requiredLevel": 2,
       "rewardGold": 80,
-      "rewardXp": 60
+      "rewardXp": 60,
+      "mapPosition": {
+        "top": 82,
+        "left": 25
+      }
     },
     {
       "id": 3,
@@ -150,7 +158,11 @@
       "difficulty": "Easy",
       "requiredLevel": 2,
       "rewardGold": 90,
-      "rewardXp": 70
+      "rewardXp": 70,
+      "mapPosition": {
+        "top": 78,
+        "left": 39
+      }
     },
     {
       "id": 4,
@@ -160,7 +172,11 @@
       "difficulty": "Medium",
       "requiredLevel": 3,
       "rewardGold": 140,
-      "rewardXp": 120
+      "rewardXp": 120,
+      "mapPosition": {
+        "top": 64,
+        "left": 52
+      }
     },
     {
       "id": 5,
@@ -170,7 +186,11 @@
       "difficulty": "Medium",
       "requiredLevel": 4,
       "rewardGold": 180,
-      "rewardXp": 150
+      "rewardXp": 150,
+      "mapPosition": {
+        "top": 43,
+        "left": 62
+      }
     },
     {
       "id": 6,
@@ -180,7 +200,11 @@
       "difficulty": "Medium",
       "requiredLevel": 4,
       "rewardGold": 220,
-      "rewardXp": 180
+      "rewardXp": 180,
+      "mapPosition": {
+        "top": 43,
+        "left": 34
+      }
     },
     {
       "id": 7,
@@ -190,7 +214,11 @@
       "difficulty": "Hard",
       "requiredLevel": 5,
       "rewardGold": 260,
-      "rewardXp": 230
+      "rewardXp": 230,
+      "mapPosition": {
+        "top": 23,
+        "left": 50
+      }
     },
     {
       "id": 8,
@@ -200,7 +228,11 @@
       "difficulty": "Hard",
       "requiredLevel": 6,
       "rewardGold": 320,
-      "rewardXp": 280
+      "rewardXp": 280,
+      "mapPosition": {
+        "top": 16,
+        "left": 67
+      }
     },
     {
       "id": 9,
@@ -210,7 +242,11 @@
       "difficulty": "Extreme",
       "requiredLevel": 7,
       "rewardGold": 500,
-      "rewardXp": 500
+      "rewardXp": 500,
+      "mapPosition": {
+        "top": 17,
+        "left": 82
+      }
     },
     {
       "id": 10,
@@ -220,7 +256,11 @@
       "difficulty": "Nightmare",
       "requiredLevel": 8,
       "rewardGold": 800,
-      "rewardXp": 800
+      "rewardXp": 800,
+      "mapPosition": {
+        "top": 20,
+        "left": 15
+      }
     }
   ],
   "enemies": [
